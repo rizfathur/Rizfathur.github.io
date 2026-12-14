@@ -1,120 +1,92 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TOKO RIZ Ala-Ala</title>
+<title>Toko Riz</title>
 <style>
-body { font-family: sans-serif; background: #F5F5F5; margin: 0; padding: 0; }
-.header { background: #EE4D2D; color: white; padding: 15px; text-align: center; position: sticky; top: 0; z-index: 10; }
-.header h1 { margin: 0; font-size: 24px; }
-.header p { margin: 5px 0 0 0; font-size: 12px; }
-.header input { width: 92%; padding: 12px; margin-top: 12px; border: none; border-radius: 25px; font-size: 14px; }
-.info { background: white; padding: 10px 15px; font-size: 13px; color: #333; display: flex; justify-content: space-between; }
-.kategori { background: white; padding: 10px; text-align: center; overflow-x: auto; white-space: nowrap; }
-.kategori button { padding: 8px 16px; margin: 3px; border: 1px solid #EE4D2D; background: white; color: #EE4D2D; border-radius: 20px; font-weight: bold; }
-.kategori button.aktif { background: #EE4D2D; color: white; }
-.urut { background: white; padding: 8px 10px; text-align: center; }
-.urut button { padding: 7px 12px; margin: 2px; border: 1px solid #999; background: white; border-radius: 15px; font-size: 12px; }
-.semua-produk { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; }
-.produk { background: white; border-radius: 14px; padding: 10px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
-.produk img { width: 100%; border-radius: 10px; height: 150px; object-fit: cover; }
-.nama { font-size: 13px; font-weight: bold; height: 36px; }
-.harga { color: #EE4D2D; font-weight: bold; font-size: 17px; margin: 5px 0; }
-.varian { font-size: 11px; color: #666; height: 28px; }
-.bintang { font-size: 11px; color: #666; }
-.produk button { width: 100%; padding: 10px; margin: 3px 0; border: none; border-radius: 9px; color: white; font-weight: bold; }
-.btn-Shopee { background: #EE4D2D; }
-.btn-Lazada { background: #0F156D; }
-.kosong { text-align: center; padding: 40px 20px; color: #666; grid-column: 1 / -1; background: white; border-radius: 12px; }
-.footer { background: white; text-align: center; padding: 20px; font-size: 12px; color: #666; margin-top: 10px; }
-@media (min-width: 800px) { .semua-produk { grid-template-columns: 1fr 1fr 1fr 1fr; } }
+*{box-sizing:border-box} body{margin:0;font-family:Arial;background:#f4f4f4}
+header{background:#111;color:#fff;padding:18px;text-align:center}
+header h1{margin:0} header p{margin:6px 0 0;color:#ddd;font-size:13px}
+.cari{padding:12px;background:#fff;position:sticky;top:0;z-index:10}
+.cari input{width:100%;padding:12px;border:1px solid #ccc;border-radius:12px;font-size:15px}
+.bungkus{padding:12px;max-width:900px;margin:auto}
+.judul{font-size:13px;color:#555;font-weight:bold;margin:12px 0 6px}
+.kategori,.urut{display:flex;gap:8px;flex-wrap:wrap}
+.kategori button,.urut button{padding:8px 14px;border:1px solid #ccc;background:#fff;border-radius:20px;cursor:pointer}
+.kategori button.aktif{background:#111;color:#fff}
+.urut button.aktif{background:#ff6600;color:#fff;border-color:#ff6600}
+.info{margin:12px 0;font-size:13px;color:#555}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kartu{background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.kartu img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.isi{padding:10px;display:flex;flex-direction:column;gap:6px;flex:1}
+.isi h3{margin:0;font-size:14px;line-height:1.3}
+.harga{font-weight:bold} .coret{font-size:12px;color:#999;text-decoration:line-through}
+.tombol{display:flex;gap:6px;margin-top:auto}
+.tombol a{flex:1;text-align:center;padding:10px;border-radius:9px;color:#fff;text-decoration:none;font-weight:bold;font-size:13px}
+.oren{background:#ff6600} .biru{background:#0f1e8a}
+footer{padding:16px;text-align:center;font-size:12px;color:#666}
 </style>
 </head>
 <body>
-<div class="header">
-  <h1>TOKO RIZ Ala-Ala</h1>
-  <p>Cocok Bagi yang butuh rekomendasi Toko Terpercaya - Harga Anak Kampung Tapi gak buat Kampungan</p>
-  <input type="text" id="cari" placeholder="Cari parfum, baju, celana, hitam, murah..." onkeyup="cariProduk()">
+
+<header><h1>Toko Riz</h1><p>Rekomendasi Toko Terpercaya</p></header>
+<div class="cari"><input id="cari" placeholder="Cari parfum, baju, celana..." oninput="tampil()"></div>
+
+<div class="bungkus">
+<div class="judul">KATEGORI</div>
+<div class="kategori" id="tombol-kategori"></div>
+<div class="judul">URUTKAN</div>
+<div class="urut" id="tombol-urut">
+<button class="aktif" onclick="setUrut('normal',this)">Normal</button>
+<button onclick="setUrut('murah',this)">Termurah</button>
+<button onclick="setUrut('mahal',this)">Termahal</button>
 </div>
-<div class="kategori">
-  <button class="aktif" onclick="tampil('semua', this)">Semua</button>
-  <button onclick="tampil('parfum', this)">Parfum</button>
-  <button onclick="tampil('baju', this)">Baju</button>
-  <button onclick="tampil('celana', this)">Celana</button>
+<div class="info">Menampilkan <span id="jumlah">0</span> produk</div>
+<div class="grid" id="wadah"></div>
 </div>
-<div class="urut">
-  <button onclick="urutkan('murah')">Termurah</button>
-  <button onclick="urutkan('mahal')">Termahal</button>
-  <button onclick="urutkan('normal')">Normal</button>
-</div>
-<div class="info">
-  <span id="jumlah">Menampilkan 0 produk</span>
-  <span id="kategori-tampil">Semua</span>
-</div>
-<div class="semua-produk" id="semua-produk"></div>
-<div class="footer">
-  <p>TOKO RIZ - Harga akan berubah Seiring berjalannya waktu Tergantung Kebijakan Toko yang asli Ya Guys!</p>
-  <p>Cara beli: Pencet Beli, pilih varian di toko asli, bayar di sana.</p>
-</div>
+
+<footer>© 2026 Toko Riz - Link afiliasi, harga lu tetep sama</footer>
+
 <script>
-let dataProduk = [
-  { nama: "Parfum Huga", harga: 36000, hargaTampil: "Rp 36.000", foto: "https://picsum.photos/300?1", kategori: "parfum", varian: "Original, Gaharu, Melati", bintang: "⭐⭐⭐⭐⭐ (1.2k)", linkShopee: "https://shopee.co.id/", linkLazada: "https://www.lazada.co.id/" },
-  { nama: "Parfum Gaharu", harga: 50000, hargaTampil: "Rp 50.000", foto: "https://picsum.photos/300?2", kategori: "parfum", varian: "30ml, 50ml", bintang: "⭐⭐⭐⭐⭐ (800)", linkShopee: "https://shopee.co.id/", linkLazada: "https://www.lazada.co.id/" },
-  { nama: "Baju Kaos Hitam", harga: 75000, hargaTampil: "Rp 75.000", foto: "https://picsum.photos/300?3", kategori: "baju", varian: "S, M, L, XL - Hitam, Putih", bintang: "⭐⭐⭐⭐⭐ (500)", linkShopee: "https://shopee.co.id/", linkLazada: "https://www.lazada.co.id/" },
-  { nama: "Baju Kemeja", harga: 95000, hargaTampil: "Rp 95.000", foto: "https://picsum.photos/300?4", kategori: "baju", varian: "S, M, L - Biru, Putih", bintang: "⭐⭐⭐⭐ (300)", linkShopee: "https://shopee.co.id/", linkLazada: "https://www.lazada.co.id/" },
-  { nama: "Celana Jeans", harga: 120000, hargaTampil: "Rp 120.000", foto: "https://picsum.photos/300?5", kategori: "celana", varian: "28, 30, 32, 34 - Biru, Hitam", bintang: "⭐⭐⭐⭐⭐ (900)", linkShopee: "https://shopee.co.id/", linkLazada: "https://www.lazada.co.id/" },
-  { nama: "Celana Pendek", harga: 60000, hargaTampil: "Rp 60.000", foto: "https://picsum.photos/300?6", kategori: "celana", varian: "S, M, L - Hitam, Abu", bintang: "⭐⭐⭐⭐ (400)", linkShopee: "https://shopee.co.id/", linkLazada: "https://www.lazada.co.id/" },
+// --- EDIT CUMA DI SINI, COPY 1 BARIS BUAT NAMBAH PRODUK ---
+let produk = [
+{nama:"Parfum Huga Blue Ocean", kategori:"parfum", harga:36000, coret:55000, foto:"https://picsum.photos/500?1", 【entity-shopee¦canonical_name=Shopee】:"https://shopee.co.id/", 【entity-lazada¦canonical_name=Lazada】:"https://www.lazada.co.id/"},
+{nama:"Parfum Huga Black Musk", kategori:"parfum", harga:38000, coret:60000, foto:"https://picsum.photos/500?2", 【entity-shopee¦canonical_name=Shopee】:"https://shopee.co.id/", 【entity-lazada¦canonical_name=Lazada】:"https://www.lazada.co.id/"},
+{nama:"Kaos Oversize Hitam", kategori:"baju", harga:45000, coret:75000, foto:"https://picsum.photos/500?3", 【entity-shopee¦canonical_name=Shopee】:"https://shopee.co.id/", 【entity-lazada¦canonical_name=Lazada】:"https://www.lazada.co.id/"},
+{nama:"Kemeja Flanel Kotak", kategori:"baju", harga:89000, coret:120000, foto:"https://picsum.photos/500?4", 【entity-shopee¦canonical_name=Shopee】:"https://shopee.co.id/", 【entity-lazada¦canonical_name=Lazada】:"https://www.lazada.co.id/"},
+{nama:"Celana Jeans Slim", kategori:"celana", harga:99000, coret:150000, foto:"https://picsum.photos/500?5", 【entity-shopee¦canonical_name=Shopee】:"https://shopee.co.id/", 【entity-lazada¦canonical_name=Lazada】:"https://www.lazada.co.id/"},
+{nama:"Celana Cargo Hitam", kategori:"celana", harga:115000, coret:175000, foto:"https://picsum.photos/500?6", 【entity-shopee¦canonical_name=Shopee】:"https://shopee.co.id/", 【entity-lazada¦canonical_name=Lazada】:"https://www.lazada.co.id/"},
 ];
-let kategoriAktif = "semua";
-let kataCari = "";
-let urutAktif = "normal";
-function tampil(kategori, tombol) {
-  kategoriAktif = kategori;
-  document.querySelectorAll(".kategori button").forEach(function(b){ b.classList.remove("aktif"); });
-  if (tombol) tombol.classList.add("aktif");
-  document.getElementById("kategori-tampil").textContent = kategori;
-  gambarProduk();
+// --- SAMPE SINI DOANG ---
+
+// --- JANGAN DIEDIT, MESIN ---
+produk.forEach((p,i)=>p.awal=i);
+let katAktif="semua", urutAktif="normal";
+function buatTombol(){
+  let list=["semua",...new Set(produk.map(p=>p.kategori))];
+  document.getElementById("tombol-kategori").innerHTML=list.map(k=>{
+    let nama=k==="semua"?"Semua":k[0].toUpperCase()+k.slice(1);
+    return `<button class="${k===katAktif?"aktif":""}" onclick="setKat('${k}',this)">${nama}</button>`;
+  }).join("");
 }
-function cariProaduk() {
-  kataCari = document.getElementById("cari").value.toLowerCase();
-  gambarProduk();
+function setKat(k,t){katAktif=k;document.querySelectorAll("#tombol-kategori button").forEach(b=>b.classList.remove("aktif"));t.classList.add("aktif");tampil();}
+function setUrut(u,t){urutAktif=u;document.querySelectorAll("#tombol-urut button").forEach(b=>b.classList.remove("aktif"));t.classList.add("aktif");tampil();}
+function tampil(){
+  let kata=document.getElementById("cari").value.toLowerCase();
+  let hasil=produk.filter(p=>(katAktif==="semua"||p.kategori===katAktif)&&p.nama.toLowerCase().includes(kata));
+  if(urutAktif==="murah")hasil.sort((a,b)=>a.harga-b.harga);
+  else if(urutAktif==="mahal")hasil.sort((a,b)=>b.harga-a.harga);
+  else hasil.sort((a,b)=>a.awal-b.awal);
+  document.getElementById("jumlah").textContent=hasil.length;
+  document.getElementById("wadah").innerHTML=hasil.map(p=>`
+    <div class="kartu"><img src="${p.foto}"><div class="isi"><h3>${p.nama}</h3>
+    <div><span class="harga">Rp ${p.harga.toLocaleString("id-ID")}</span> <span class="coret">Rp ${p.coret.toLocaleString("id-ID")}</span></div>
+    <div class="tombol"><a class="oren" href="${p.shopee}" target="_blank">Shopee</a><a class="biru" href="${p.lazada}" target="_blank">Lazada</a></div>
+    </div></div>`).join("")||"<p>Produk nggak ketemu.</p>";
 }
-function urutkan(mode) {
-  urutAktif = mode;
-  gambarProduk();
-}
-function gambarProduk() {
-  let kotak = document.getElementById("semua-produk");
-  kotak.innerHTML = "";
-  let hasil = dataProduk.filter(function(p){
-    let cocokKategori = (kategoriAktif == "semua" || p.kategori == kategoriAktif);
-    let teksCari = (p.nama + " " + p.kategori + " " + p.varian + " " + p.hargaTampil).toLowerCase();
-    let cocokCari = teksCari.includes(kataCari);
-    return cocokKategori && cocokCari;
-  });
-  if (urutAktif == "murah") hasil.sort(function(a,b){ return a.harga - b.harga; });
-  if (urutAktif == "mahal") hasil.sort(function(a,b){ return b.harga - a.harga; });
-  document.getElementById("jumlah").textContent = "Menampilkan " + hasil.length + " produk";
-  if (hasil.length == 0) {
-    kotak.innerHTML = `<div class="kosong"><h3>Nggak ketemu bro</h3><p>Coba ketik kata lain, misal: parfum, baju, celana, hitam, murah</p></div>`;
-    return;
-  }
-  hasil.forEach(function(p){
-    kotak.innerHTML += `
-      <div class="produk">
-        <img src="${p.foto}">
-        <p class="nama">${p.nama}</p>
-        <p class="harga">${p.hargaTampil}</p>
-        <p class="varian">Varian: ${p.varian}</p>
-        <p class="bintang">${p.bintang}</p>
-        <button class="btn-shopee" onclick="window.open('${p.linkShopee}', '_blank')">Beli di Shopee</button>
-        <button class="btn-lazada" onclick="window.open('${p.linkLazada}', '_blank')">Beli di Lazada</button>
-      </div>
-    `;
-  });
-}
-gambarProduk();
+buatTombol(); tampil();
 </script>
 </body>
 </html>
