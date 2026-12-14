@@ -50,43 +50,83 @@ footer{padding:16px;text-align:center;font-size:12px;color:#666}
 <footer>© 2026 Toko Riz - Link afiliasi, harga lu tetep sama</footer>
 
 <script>
-// --- EDIT CUMA DI SINI, COPY 1 BARIS BUAT NAMBAH PRODUK ---
+// EDIT CUMA DI SINI
 let produk = [
 {nama:"Parfum Huga Blue Ocean", kategori:"parfum", harga:36000, coret:55000, foto:"https://picsum.photos/500?1", 【entity-shopee¦canonical_name=Shopee】:"https://shopee.co.id/", 【entity-lazada¦canonical_name=Lazada】:"https://www.lazada.co.id/"},
 {nama:"Parfum Huga Black Musk", kategori:"parfum", harga:38000, coret:60000, foto:"https://picsum.photos/500?2", 【entity-shopee¦canonical_name=Shopee】:"https://shopee.co.id/", 【entity-lazada¦canonical_name=Lazada】:"https://www.lazada.co.id/"},
 {nama:"Kaos Oversize Hitam", kategori:"baju", harga:45000, coret:75000, foto:"https://picsum.photos/500?3", 【entity-shopee¦canonical_name=Shopee】:"https://shopee.co.id/", 【entity-lazada¦canonical_name=Lazada】:"https://www.lazada.co.id/"},
 {nama:"Kemeja Flanel Kotak", kategori:"baju", harga:89000, coret:120000, foto:"https://picsum.photos/500?4", 【entity-shopee¦canonical_name=Shopee】:"https://shopee.co.id/", 【entity-lazada¦canonical_name=Lazada】:"https://www.lazada.co.id/"},
 {nama:"Celana Jeans Slim", kategori:"celana", harga:99000, coret:150000, foto:"https://picsum.photos/500?5", 【entity-shopee¦canonical_name=Shopee】:"https://shopee.co.id/", 【entity-lazada¦canonical_name=Lazada】:"https://www.lazada.co.id/"},
-{nama:"Celana Cargo Hitam", kategori:"celana", harga:115000, coret:175000, foto:"https://picsum.photos/500?6", 【entity-shopee¦canonical_name=Shopee】:"https://shopee.co.id/", 【entity-lazada¦canonical_name=Lazada】:"https://www.lazada.co.id/"},
+{nama:"Celana Cargo Hitam", kategori:"celana", harga:115000, coret:175000, foto:"https://picsum.photos/500?6", 【entity-shopee¦canonical_name=Shopee】:"https://shopee.co.id/", 【entity-lazada¦canonical_name=Lazada】:"https://www.lazada.co.id/"}
 ];
-// --- SAMPE SINI DOANG ---
+// SAMPE SINI DOANG
 
-// --- JANGAN DIEDIT, MESIN ---
-produk.forEach((p,i)=>p.awal=i);
-let katAktif="semua", urutAktif="normal";
+// JANGAN DIEDIT, MESIN
+produk.forEach(function(p,i){ p.awal = i; });
+let katAktif = "semua";
+let urutAktif = "normal";
+
 function buatTombol(){
-  let list=["semua",...new Set(produk.map(p=>p.kategori))];
-  document.getElementById("tombol-kategori").innerHTML=list.map(k=>{
-    let nama=k==="semua"?"Semua":k[0].toUpperCase()+k.slice(1);
-    return `<button class="${k===katAktif?"aktif":""}" onclick="setKat('${k}',this)">${nama}</button>`;
-  }).join("");
+  let list = ["semua"];
+  for(let i=0;i<produk.length;i++){
+    if(list.indexOf(produk[i].kategori) === -1){ list.push(produk[i].kategori); }
+  }
+  let html = "";
+  for(let i=0;i<list.length;i++){
+    let k = list[i];
+    let nama = k;
+    if(k === "semua"){ nama = "Semua"; } else { nama = k.charAt(0).toUpperCase() + k.slice(1); }
+    let cls = "";
+    if(k === katAktif){ cls = "aktif"; }
+    html = html + '<button class="' + cls + '" onclick="setKat(\'' + k + '\',this)">' + nama + '</button>';
+  }
+  document.getElementById("tombol-kategori").innerHTML = html;
 }
-function setKat(k,t){katAktif=k;document.querySelectorAll("#tombol-kategori button").forEach(b=>b.classList.remove("aktif"));t.classList.add("aktif");tampil();}
-function setUrut(u,t){urutAktif=u;document.querySelectorAll("#tombol-urut button").forEach(b=>b.classList.remove("aktif"));t.classList.add("aktif");tampil();}
+
+function setKat(k,t){
+  katAktif = k;
+  let btns = document.querySelectorAll("#tombol-kategori button");
+  for(let i=0;i<btns.length;i++){ btns[i].classList.remove("aktif"); }
+  t.classList.add("aktif");
+  tampil();
+}
+
+function setUrut(u,t){
+  urutAktif = u;
+  let btns = document.querySelectorAll("#tombol-urut button");
+  for(let i=0;i<btns.length;i++){ btns[i].classList.remove("aktif"); }
+  t.classList.add("aktif");
+  tampil();
+}
+
 function tampil(){
-  let kata=document.getElementById("cari").value.toLowerCase();
-  let hasil=produk.filter(p=>(katAktif==="semua"||p.kategori===katAktif)&&p.nama.toLowerCase().includes(kata));
-  if(urutAktif==="murah")hasil.sort((a,b)=>a.harga-b.harga);
-  else if(urutAktif==="mahal")hasil.sort((a,b)=>b.harga-a.harga);
-  else hasil.sort((a,b)=>a.awal-b.awal);
-  document.getElementById("jumlah").textContent=hasil.length;
-  document.getElementById("wadah").innerHTML=hasil.map(p=>`
-    <div class="kartu"><img src="${p.foto}"><div class="isi"><h3>${p.nama}</h3>
-    <div><span class="harga">Rp ${p.harga.toLocaleString("id-ID")}</span> <span class="coret">Rp ${p.coret.toLocaleString("id-ID")}</span></div>
-    <div class="tombol"><a class="oren" href="${p.shopee}" target="_blank">Shopee</a><a class="biru" href="${p.lazada}" target="_blank">Lazada</a></div>
-    </div></div>`).join("")||"<p>Produk nggak ketemu.</p>";
+  let kata = document.getElementById("cari").value.toLowerCase();
+  let hasil = [];
+  for(let i=0;i<produk.length;i++){
+    let p = produk[i];
+    let cocokKat = (katAktif === "semua" || p.kategori === katAktif);
+    let cocokCari = p.nama.toLowerCase().indexOf(kata) !== -1;
+    if(cocokKat && cocokCari){ hasil.push(p); }
+  }
+  if(urutAktif === "murah"){ hasil.sort(function(a,b){ return a.harga - b.harga; }); }
+  else if(urutAktif === "mahal"){ hasil.sort(function(a,b){ return b.harga - a.harga; }); }
+  else { hasil.sort(function(a,b){ return a.awal - b.awal; }); }
+
+  document.getElementById("jumlah").textContent = hasil.length;
+  let html = "";
+  for(let i=0;i<hasil.length;i++){
+    let p = hasil[i];
+    html = html + '<div class="kartu"><img src="' + p.foto + '"><div class="isi"><h3>' + p.nama + '</h3>';
+    html = html + '<div><span class="harga">Rp ' + p.harga.toLocaleString("id-ID") + '</span> <span class="coret">Rp ' + p.coret.toLocaleString("id-ID") + '</span></div>';
+    html = html + '<div class="tombol"><a class="oren" href="' + p.【entity-shopee¦canonical_name=Shopee】 + '" target="_blank">【entity-Shopee¦canonical_name=Shopee】</a><a class="biru" href="' + p.【entity-lazada¦canonical_name=Lazada】 + '" target="_blank">【entity-Lazada¦canonical_name=Lazada】</a></div>';
+    html = html + '</div></div>';
+  }
+  if(html === ""){ html = "<p>Produk nggak ketemu.</p>"; }
+  document.getElementById("wadah").innerHTML = html;
 }
-buatTombol(); tampil();
+
+buatTombol();
+tampil();
 </script>
 </body>
 </html>
