@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Toko Riz</title>
+<title>Toko Riz Ala-Ala</title>
 <style>
-*{box-sizing:border-box} body{margin:0;font-family:Arial;background:#f4f4f4}
-header{background:#111;color:#fff;padding:18px;text-align:center}
-header h1{margin:0} header p{margin:6px 0 0;color:#ddd;font-size:13px}
+*{box-sizing:border-box} body{margin:0;font-family:Arial;background:#fdf3e7}
+header{background:#fdf3e7;color:#111;padding:18px;text-align:center}
+header h1{margin:0;color:#c026d3}header p{margin:6px 0 0;color:#ddd;font-size:13px}
 .cari{padding:12px;background:#fff;position:sticky;top:0;z-index:10}
 .cari input{width:100%;padding:12px;border:1px solid #ccc;border-radius:12px;font-size:15px}
 .bungkus{padding:12px;max-width:900px;margin:auto}
@@ -15,7 +15,7 @@ header h1{margin:0} header p{margin:6px 0 0;color:#ddd;font-size:13px}
 .kategori,.urut{display:flex;gap:8px;flex-wrap:wrap}
 .kategori button,.urut button{padding:8px 14px;border:1px solid #ccc;background:#fff;border-radius:20px;cursor:pointer}
 .kategori button.aktif{background:#111;color:#fff}
-.urut button.aktif{background:#ff6600;color:#fff;border-color:#ff6600}
+.urut button.aktif{background:#111;color:#fff;border-color:#111}
 .info{margin:12px 0;font-size:13px;color:#555}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .kartu{background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
@@ -25,13 +25,13 @@ header h1{margin:0} header p{margin:6px 0 0;color:#ddd;font-size:13px}
 .harga{font-weight:bold} .coret{font-size:12px;color:#999;text-decoration:line-through}
 .tombol{display:flex;gap:6px;margin-top:auto}
 .tombol a{flex:1;text-align:center;padding:10px;border-radius:9px;color:#fff;text-decoration:none;font-weight:bold;font-size:13px}
-.oren{background:#ff6600} .biru{background:#0f1e8a}
+.oren{background:#ea580c} .biru{background:#fff;color:#ea580c !important;border:1px solid #ea580c}
 footer{padding:16px;text-align:center;font-size:12px;color:#666}
 </style>
 </head>
 <body>
 
-<header><h1>Toko Riz</h1><p>Rekomendasi Toko Terpercaya</p></header>
+<header><h1>Toko Riz Ala-Ala</h1><p>Rekomendasi Toko Terpercaya-pelanggan nyaman penjual senang🤗</p></header>
 <div class="cari"><input id="cari" placeholder="Cari parfum, baju, celana..." oninput="tampil()"></div>
 
 <div class="bungkus">
@@ -52,6 +52,8 @@ footer{padding:16px;text-align:center;font-size:12px;color:#666}
 
 <div class="info">Menampilkan <span id="jumlah">6</span> produk</div>
 
+
+  
 <!-- EDIT PRODUK CUMA DI SINI, COPY 1 BLOK DIV BUAT NAMBAH PRODUK -->
 <div class="grid" id="wadah">
 
@@ -59,42 +61,42 @@ footer{padding:16px;text-align:center;font-size:12px;color:#666}
 <img src="https://picsum.photos/500?1">
 <div class="isi"><h3>Parfum Huga Blue Ocean</h3>
 <div><span class="harga">Rp 36.000</span> <span class="coret">Rp 55.000</span></div>
-<div class="tombol"><a class="oren" href="https://shopee.co.id/" target="_blank">【entity-Shopee¦canonical_name=Shopee】</a><a class="biru" href="https://www.lazada.co.id/" target="_blank">【entity-Lazada¦canonical_name=Lazada】</a></div>
+<div class="tombol"><a class="oren" href="https://shopee.co.id/" target="_blank">Shopee</a><a class="biru" href="https://www.lazada.co.id/" target="_blank">Lazada</a></div>
 </div></div>
 
 <div class="kartu" data-kat="parfum" data-harga="38000" data-nama="parfum huga black musk" data-awal="1">
 <img src="https://picsum.photos/500?2">
 <div class="isi"><h3>Parfum Huga Black Musk</h3>
 <div><span class="harga">Rp 38.000</span> <span class="coret">Rp 60.000</span></div>
-<div class="tombol"><a class="oren" href="https://shopee.co.id/" target="_blank">【entity-Shopee¦canonical_name=Shopee】</a><a class="biru" href="https://www.lazada.co.id/" target="_blank">【entity-Lazada¦canonical_name=Lazada】</a></div>
+<div class="tombol"><a class="oren" href="https://shopee.co.id/" target="_blank">Shopee</a><a class="biru" href="https://www.lazada.co.id/" target="_blank">Lazada</a></div>
 </div></div>
 
 <div class="kartu" data-kat="baju" data-harga="45000" data-nama="kaos oversize hitam" data-awal="2">
 <img src="https://picsum.photos/500?3">
 <div class="isi"><h3>Kaos Oversize Hitam</h3>
 <div><span class="harga">Rp 45.000</span> <span class="coret">Rp 75.000</span></div>
-<div class="tombol"><a class="oren" href="https://shopee.co.id/" target="_blank">【entity-Shopee¦canonical_name=Shopee】</a><a class="biru" href="https://www.lazada.co.id/" target="_blank">【entity-Lazada¦canonical_name=Lazada】</a></div>
+<div class="tombol"><a class="oren" href="https://shopee.co.id/" target="_blank">Shopee</a><a class="biru" href="https://www.lazada.co.id/" target="_blank">Lazada</a></div>
 </div></div>
 
 <div class="kartu" data-kat="baju" data-harga="89000" data-nama="kemeja flanel kotak" data-awal="3">
 <img src="https://picsum.photos/500?4">
 <div class="isi"><h3>Kemeja Flanel Kotak</h3>
 <div><span class="harga">Rp 89.000</span> <span class="coret">Rp 120.000</span></div>
-<div class="tombol"><a class="oren" href="https://shopee.co.id/" target="_blank">【entity-Shopee¦canonical_name=Shopee】</a><a class="biru" href="https://www.lazada.co.id/" target="_blank">【entity-Lazada¦canonical_name=Lazada】</a></div>
+<div class="tombol"><a class="oren" href="https://shopee.co.id/" target="_blank">Shopee</a><a class="biru" href="https://www.lazada.co.id/" target="_blank">Lazada</a></div>
 </div></div>
 
 <div class="kartu" data-kat="celana" data-harga="99000" data-nama="celana jeans slim" data-awal="4">
 <img src="https://picsum.photos/500?5">
 <div class="isi"><h3>Celana Jeans Slim</h3>
 <div><span class="harga">Rp 99.000</span> <span class="coret">Rp 150.000</span></div>
-<div class="tombol"><a class="oren" href="https://shopee.co.id/" target="_blank">【entity-Shopee¦canonical_name=Shopee】</a><a class="biru" href="https://www.lazada.co.id/" target="_blank">【entity-Lazada¦canonical_name=Lazada】</a></div>
+<div class="tombol"><a class="oren" href="https://shopee.co.id/" target="_blank">Shopee</a><a class="biru" href="https://www.lazada.co.id/" target="_blank">Lazada</a></div>
 </div></div>
 
 <div class="kartu" data-kat="celana" data-harga="115000" data-nama="celana cargo hitam" data-awal="5">
 <img src="https://picsum.photos/500?6">
 <div class="isi"><h3>Celana Cargo Hitam</h3>
 <div><span class="harga">Rp 115.000</span> <span class="coret">Rp 175.000</span></div>
-<div class="tombol"><a class="oren" href="https://shopee.co.id/" target="_blank">【entity-Shopee¦canonical_name=Shopee】</a><a class="biru" href="https://www.lazada.co.id/" target="_blank">【entity-Lazada¦canonical_name=Lazada】</a></div>
+<div class="tombol"><a class="oren" href="https://shopee.co.id/" target="_blank">Shopee</a><a class="biru" href="https://www.lazada.co.id/" target="_blank">Lazada</a></div>
 </div></div>
 
 </div>
@@ -102,8 +104,10 @@ footer{padding:16px;text-align:center;font-size:12px;color:#666}
 
 </div>
 
-<footer>© 2026 Toko Riz - Link afiliasi, harga lu tetep sama</footer>
+<footer><b>© 2026 Toko Riz Ala-Ala - Link afiliasi, harga tetap sama malah bisa lebih murah tergantung Toko asli ya guys!😊</b>
+<p>cara beli?...cukup klik pilih mau ditoko mana shopee/Lazada dan kalian bayar disana ya!🙏</p><footer>
 
+  
 <script>
 var katAktif = "semua";
 var urutAktif = "normal";
