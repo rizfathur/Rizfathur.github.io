@@ -36,97 +36,121 @@ footer{padding:16px;text-align:center;font-size:12px;color:#666}
 
 <div class="bungkus">
 <div class="judul">KATEGORI</div>
-<div class="kategori" id="tombol-kategori"></div>
+<div class="kategori" id="tombol-kategori">
+<button class="aktif" onclick="setKat('semua',this)">Semua</button>
+<button onclick="setKat('parfum',this)">Parfum</button>
+<button onclick="setKat('baju',this)">Baju</button>
+<button onclick="setKat('celana',this)">Celana</button>
+</div>
+
 <div class="judul">URUTKAN</div>
 <div class="urut" id="tombol-urut">
 <button class="aktif" onclick="setUrut('normal',this)">Normal</button>
 <button onclick="setUrut('murah',this)">Termurah</button>
 <button onclick="setUrut('mahal',this)">Termahal</button>
 </div>
-<div class="info">Menampilkan <span id="jumlah">0</span> produk</div>
-<div class="grid" id="wadah"></div>
+
+<div class="info">Menampilkan <span id="jumlah">6</span> produk</div>
+
+<!-- EDIT PRODUK CUMA DI SINI, COPY 1 BLOK DIV BUAT NAMBAH PRODUK -->
+<div class="grid" id="wadah">
+
+<div class="kartu" data-kat="parfum" data-harga="36000" data-nama="parfum huga blue ocean" data-awal="0">
+<img src="https://picsum.photos/500?1">
+<div class="isi"><h3>Parfum Huga Blue Ocean</h3>
+<div><span class="harga">Rp 36.000</span> <span class="coret">Rp 55.000</span></div>
+<div class="tombol"><a class="oren" href="https://shopee.co.id/" target="_blank">【entity-Shopee¦canonical_name=Shopee】</a><a class="biru" href="https://www.lazada.co.id/" target="_blank">【entity-Lazada¦canonical_name=Lazada】</a></div>
+</div></div>
+
+<div class="kartu" data-kat="parfum" data-harga="38000" data-nama="parfum huga black musk" data-awal="1">
+<img src="https://picsum.photos/500?2">
+<div class="isi"><h3>Parfum Huga Black Musk</h3>
+<div><span class="harga">Rp 38.000</span> <span class="coret">Rp 60.000</span></div>
+<div class="tombol"><a class="oren" href="https://shopee.co.id/" target="_blank">【entity-Shopee¦canonical_name=Shopee】</a><a class="biru" href="https://www.lazada.co.id/" target="_blank">【entity-Lazada¦canonical_name=Lazada】</a></div>
+</div></div>
+
+<div class="kartu" data-kat="baju" data-harga="45000" data-nama="kaos oversize hitam" data-awal="2">
+<img src="https://picsum.photos/500?3">
+<div class="isi"><h3>Kaos Oversize Hitam</h3>
+<div><span class="harga">Rp 45.000</span> <span class="coret">Rp 75.000</span></div>
+<div class="tombol"><a class="oren" href="https://shopee.co.id/" target="_blank">【entity-Shopee¦canonical_name=Shopee】</a><a class="biru" href="https://www.lazada.co.id/" target="_blank">【entity-Lazada¦canonical_name=Lazada】</a></div>
+</div></div>
+
+<div class="kartu" data-kat="baju" data-harga="89000" data-nama="kemeja flanel kotak" data-awal="3">
+<img src="https://picsum.photos/500?4">
+<div class="isi"><h3>Kemeja Flanel Kotak</h3>
+<div><span class="harga">Rp 89.000</span> <span class="coret">Rp 120.000</span></div>
+<div class="tombol"><a class="oren" href="https://shopee.co.id/" target="_blank">【entity-Shopee¦canonical_name=Shopee】</a><a class="biru" href="https://www.lazada.co.id/" target="_blank">【entity-Lazada¦canonical_name=Lazada】</a></div>
+</div></div>
+
+<div class="kartu" data-kat="celana" data-harga="99000" data-nama="celana jeans slim" data-awal="4">
+<img src="https://picsum.photos/500?5">
+<div class="isi"><h3>Celana Jeans Slim</h3>
+<div><span class="harga">Rp 99.000</span> <span class="coret">Rp 150.000</span></div>
+<div class="tombol"><a class="oren" href="https://shopee.co.id/" target="_blank">【entity-Shopee¦canonical_name=Shopee】</a><a class="biru" href="https://www.lazada.co.id/" target="_blank">【entity-Lazada¦canonical_name=Lazada】</a></div>
+</div></div>
+
+<div class="kartu" data-kat="celana" data-harga="115000" data-nama="celana cargo hitam" data-awal="5">
+<img src="https://picsum.photos/500?6">
+<div class="isi"><h3>Celana Cargo Hitam</h3>
+<div><span class="harga">Rp 115.000</span> <span class="coret">Rp 175.000</span></div>
+<div class="tombol"><a class="oren" href="https://shopee.co.id/" target="_blank">【entity-Shopee¦canonical_name=Shopee】</a><a class="biru" href="https://www.lazada.co.id/" target="_blank">【entity-Lazada¦canonical_name=Lazada】</a></div>
+</div></div>
+
+</div>
+<!-- SAMPE SINI EDIT PRODUKNYA -->
+
 </div>
 
 <footer>© 2026 Toko Riz - Link afiliasi, harga lu tetep sama</footer>
 
 <script>
-// EDIT CUMA DI SINI
-let produk = [
-{nama:"Parfum Huga Blue Ocean", kategori:"parfum", harga:36000, coret:55000, foto:"https://picsum.photos/500?1", 【entity-shopee¦canonical_name=Shopee】:"https://shopee.co.id/", 【entity-lazada¦canonical_name=Lazada】:"https://www.lazada.co.id/"},
-{nama:"Parfum Huga Black Musk", kategori:"parfum", harga:38000, coret:60000, foto:"https://picsum.photos/500?2", 【entity-shopee¦canonical_name=Shopee】:"https://shopee.co.id/", 【entity-lazada¦canonical_name=Lazada】:"https://www.lazada.co.id/"},
-{nama:"Kaos Oversize Hitam", kategori:"baju", harga:45000, coret:75000, foto:"https://picsum.photos/500?3", 【entity-shopee¦canonical_name=Shopee】:"https://shopee.co.id/", 【entity-lazada¦canonical_name=Lazada】:"https://www.lazada.co.id/"},
-{nama:"Kemeja Flanel Kotak", kategori:"baju", harga:89000, coret:120000, foto:"https://picsum.photos/500?4", 【entity-shopee¦canonical_name=Shopee】:"https://shopee.co.id/", 【entity-lazada¦canonical_name=Lazada】:"https://www.lazada.co.id/"},
-{nama:"Celana Jeans Slim", kategori:"celana", harga:99000, coret:150000, foto:"https://picsum.photos/500?5", 【entity-shopee¦canonical_name=Shopee】:"https://shopee.co.id/", 【entity-lazada¦canonical_name=Lazada】:"https://www.lazada.co.id/"},
-{nama:"Celana Cargo Hitam", kategori:"celana", harga:115000, coret:175000, foto:"https://picsum.photos/500?6", 【entity-shopee¦canonical_name=Shopee】:"https://shopee.co.id/", 【entity-lazada¦canonical_name=Lazada】:"https://www.lazada.co.id/"}
-];
-// SAMPE SINI DOANG
-
-// JANGAN DIEDIT, MESIN
-produk.forEach(function(p,i){ p.awal = i; });
-let katAktif = "semua";
-let urutAktif = "normal";
-
-function buatTombol(){
-  let list = ["semua"];
-  for(let i=0;i<produk.length;i++){
-    if(list.indexOf(produk[i].kategori) === -1){ list.push(produk[i].kategori); }
-  }
-  let html = "";
-  for(let i=0;i<list.length;i++){
-    let k = list[i];
-    let nama = k;
-    if(k === "semua"){ nama = "Semua"; } else { nama = k.charAt(0).toUpperCase() + k.slice(1); }
-    let cls = "";
-    if(k === katAktif){ cls = "aktif"; }
-    html = html + '<button class="' + cls + '" onclick="setKat(\'' + k + '\',this)">' + nama + '</button>';
-  }
-  document.getElementById("tombol-kategori").innerHTML = html;
-}
+var katAktif = "semua";
+var urutAktif = "normal";
 
 function setKat(k,t){
   katAktif = k;
-  let btns = document.querySelectorAll("#tombol-kategori button");
-  for(let i=0;i<btns.length;i++){ btns[i].classList.remove("aktif"); }
+  var btns = document.querySelectorAll("#tombol-kategori button");
+  for(var i=0;i<btns.length;i++){ btns[i].classList.remove("aktif"); }
   t.classList.add("aktif");
   tampil();
 }
 
 function setUrut(u,t){
   urutAktif = u;
-  let btns = document.querySelectorAll("#tombol-urut button");
-  for(let i=0;i<btns.length;i++){ btns[i].classList.remove("aktif"); }
+  var btns = document.querySelectorAll("#tombol-urut button");
+  for(var i=0;i<btns.length;i++){ btns[i].classList.remove("aktif"); }
   t.classList.add("aktif");
   tampil();
 }
 
 function tampil(){
-  let kata = document.getElementById("cari").value.toLowerCase();
-  let hasil = [];
-  for(let i=0;i<produk.length;i++){
-    let p = produk[i];
-    let cocokKat = (katAktif === "semua" || p.kategori === katAktif);
-    let cocokCari = p.nama.toLowerCase().indexOf(kata) !== -1;
-    if(cocokKat && cocokCari){ hasil.push(p); }
-  }
-  if(urutAktif === "murah"){ hasil.sort(function(a,b){ return a.harga - b.harga; }); }
-  else if(urutAktif === "mahal"){ hasil.sort(function(a,b){ return b.harga - a.harga; }); }
-  else { hasil.sort(function(a,b){ return a.awal - b.awal; }); }
+  var kata = document.getElementById("cari").value.toLowerCase();
+  var wadah = document.getElementById("wadah");
+  var cards = [];
+  for(var i=0;i<wadah.children.length;i++){ cards.push(wadah.children[i]); }
 
-  document.getElementById("jumlah").textContent = hasil.length;
-  let html = "";
-  for(let i=0;i<hasil.length;i++){
-    let p = hasil[i];
-    html = html + '<div class="kartu"><img src="' + p.foto + '"><div class="isi"><h3>' + p.nama + '</h3>';
-    html = html + '<div><span class="harga">Rp ' + p.harga.toLocaleString("id-ID") + '</span> <span class="coret">Rp ' + p.coret.toLocaleString("id-ID") + '</span></div>';
-    html = html + '<div class="tombol"><a class="oren" href="' + p.【entity-shopee¦canonical_name=Shopee】 + '" target="_blank">【entity-Shopee¦canonical_name=Shopee】</a><a class="biru" href="' + p.【entity-lazada¦canonical_name=Lazada】 + '" target="_blank">【entity-Lazada¦canonical_name=Lazada】</a></div>';
-    html = html + '</div></div>';
+  if(urutAktif === "murah"){
+    cards.sort(function(a,b){ return Number(a.getAttribute("data-harga")) - Number(b.getAttribute("data-harga")); });
   }
-  if(html === ""){ html = "<p>Produk nggak ketemu.</p>"; }
-  document.getElementById("wadah").innerHTML = html;
+  if(urutAktif === "mahal"){
+    cards.sort(function(a,b){ return Number(b.getAttribute("data-harga")) - Number(a.getAttribute("data-harga")); });
+  }
+  if(urutAktif === "normal"){
+    cards.sort(function(a,b){ return Number(a.getAttribute("data-awal")) - Number(b.getAttribute("data-awal")); });
+  }
+
+  var hitung = 0;
+  for(var j=0;j<cards.length;j++){
+    var c = cards[j];
+    var cocokKat = (katAktif === "semua" || c.getAttribute("data-kat") === katAktif);
+    var cocokCari = c.getAttribute("data-nama").indexOf(kata) !== -1;
+    if(cocokKat && cocokCari){ c.style.display = "flex"; hitung = hitung + 1; }
+    else { c.style.display = "none"; }
+    wadah.appendChild(c);
+  }
+  document.getElementById("jumlah").textContent = hitung;
 }
-
-buatTombol();
-tampil();
 </script>
 </body>
 </html>
