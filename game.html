@@ -17,10 +17,10 @@ header h1{margin:0;font-size:24px}
 .matahari::after{content:"☀️";position:absolute;top:8px;left:10px;font-size:28px}
 .awan{position:absolute;background:#fff;border-radius:20px;opacity:.95;z-index:1;animation:awanJalan linear infinite}
 .awan::after{content:"";position:absolute;background:#fff;width:22px;height:22px;border-radius:50%;top:-10px;left:10px}
-.awan1{width:70px;height:22px;top:20px;left:10px;animation-duration:18s}
-.awan2{width:50px;height:18px;top:45px;left:200px;animation-duration:25s}
-.awan3{width:60px;height:20px;top:15px;left:350px;animation-duration:32s}
-@keyframes awanJalan{from{transform:translateX(-90px)}to{transform:translateX(620px)}}
+.awan1{width:70px;height:22px;top:20px;left:0px;animation-duration:14s}
+.awan2{width:50px;height:18px;top:45px;left:0px;animation-duration:19s}
+.awan3{width:60px;height:20px;top:15px;left:0px;animation-duration:24s}
+@keyframes awanJalan{from{transform:translateX(620px)}to{transform:translateX(-90px)}}
 .pasir{position:absolute;bottom:35px;width:100%;height:28px;background:#fde68a;z-index:2}
 .pohon{position:absolute;bottom:55px;left:12px;font-size:38px;z-index:2}
 .burung{position:absolute;top:35px;left:120px;font-size:16px;z-index:1;animation:awanJalan 14s linear infinite}
@@ -34,7 +34,7 @@ header h1{margin:0;font-size:24px}
 #ucokWrap.lari{animation:lari .3s infinite}
 @keyframes lari{0%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}100%{transform:translateY(0) rotate(-2deg)}}
 #ucokWrap.lompat{animation:lompatAnim .48s ease-out}
-@keyframes lompatAnim{0%{transform:translateY(0)}30%{transform:translateY(-95px)}60%{transform:translateY(-70px)}100%{transform:translateY(0)}}
+@keyframes lompatAnim{0%{transform:translateY(0) rotate(0deg)}30%{transform:translateY(-95px) rotate(180deg)}60%{transform:translateY(-70px) rotate(300deg)}100%{transform:translateY(0) rotate(360deg)}}
 #ucokWrap.kena{animation:kenaAnim .4s ease-out}
 @keyframes kenaAnim{0%{transform:translateX(0)}50%{transform:translateX(-10px) rotate(-10deg)}100%{transform:translateX(0)}}
 button{padding:12px 20px;border:none;border-radius:20px;margin:6px;font-size:15px;cursor:pointer;font-weight:bold}
