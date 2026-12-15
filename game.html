@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UCOK RUN - TOKO RIZ</title>
+<style>
+body{margin:0;font-family:Arial;background:#fdf3e7;text-align:center;padding-bottom:30px}
+header{background:linear-gradient(135deg,#c026d3,#e0218a);color:#fff;padding:14px}
+header h1{margin:0;font-size:26px}
+header p{margin:4px 0 0 0;font-size:14px}
+#info{display:flex;justify-content:center;gap:8px;margin:10px;flex-wrap:wrap}
+#info b{background:#fff;padding:8px 12px;border-radius:12px;font-size:14px}
+#target{background:#fef3c7;padding:10px;margin:0 10px;border-radius:12px;font-size:13px;line-height:1.5}
+#game{width:95%;max-width:600px;height:280px;margin:10px auto;border:2px solid #111;border-radius:16px;position:relative;overflow:hidden;background:linear-gradient(#7dd3fc 60%,#86efac 60%);touch-action:none}
+#pesan{position:absolute;top:28%;width:100%;font-weight:bold;font-size:18px;z-index:5;background:rgba(255,255,255,.88);padding:12px;box-sizing:border-box;line-height:1.5}
+.awan{position:absolute;top:20px;font-size:30px;animation:awan 12s linear infinite}
+@keyframes awan{from{left:110%}to{left:-20%}}
+#tanah{position:absolute;bottom:0;width:100%;height:35px;background:#4d7c0f}
+#kotak,#kotak2{position:absolute;bottom:35px;width:28px;background:#ea580c;border:2px solid #111;border-radius:6px 6px 0 0;right:-200px}
+#kotak{height:45px}
+#kotak2{height:65px;background:#dc2626}
+#ucokWrap{position:absolute;bottom:35px;left:50px;z-index:4}
+#ucok{width:62px;height:72px}
+#ucok.lari{animation:lari .3s infinite}
+@keyframes lari{0%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}100%{transform:translateY(0) rotate(-2deg)}}
+#ucok.lompat{animation:lompatAnim .48s ease-out}
+@keyframes lompatAnim{0%{transform:translateY(0)}30%{transform:translateY(-95px)}60%{transform:translateY(-70px)}100%{transform:translateY(0)}}
+#ucok.kena{animation:kenaAnim .4s ease-out}
+@keyframes kenaAnim{0%{transform:translateX(0)}50%{transform:translateX(-10px) rotate(-10deg)}100%{transform:translateX(0)}}
+.kakiDepan{transform-origin:34px 42px;animation:kakiDepan .32s infinite alternate}
+@keyframes kakiDepan{from{transform:rotate(-18deg)}to{transform:rotate(22deg)}}
+.kakiBelakang{transform-origin:30px 38px;animation:kakiBelakang .32s infinite alternate}
+@keyframes kakiBelakang{from{transform:rotate(22deg)}to{transform:rotate(-18deg)}}
+.tanganDepan{transform-origin:34px 22px;animation:tanganDepan .32s infinite alternate}
+@keyframes tanganDepan{from{transform:rotate(18deg)}to{transform:rotate(-20deg)}}
+.tanganBelakang{transform-origin:32px 22px;animation:tanganBelakang .32s infinite alternate}
+@keyframes tanganBelakang{from{transform:rotate(-20deg)}to{transform:rotate(18deg)}}
+#ucok.lari svg{animation:badanNaik .32s infinite alternate}
+@keyframes badanNaik{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+button{padding:12px 20px;border:none;border-radius:20px;margin:6px;font-size:15px;cursor:pointer;font-weight:bold}
+#mulaiBtn{background:#111;color:#fff}
+#shareBtn{background:#2563eb;color:#fff}
+#hadiah{display:none;background:#dcfce7;padding:16px;border-radius:14px;margin:10px;line-height:1.6;font-size:14px}
+#kodeMenang{font-size:20px;color:#e0218a}
+#klaimBtn{display:inline-block;margin-top:8px;background:#1877f2;color:#fff;padding:12px 20px;border-radius:14px;text-decoration:none;font-weight:bold}
+.tokoLink{color:#e0218a;font-weight:bold}
+.cara{font-size:13px;color:#666;line-height:1.5}
+#klaimNyawaBox{background:#dbeafe;padding:12px;border-radius:12px;margin:10px;line-height:1.5;font-size:14px}
+#klaimNyawaBox input{padding:10px;border-radius:10px;border:1px solid #999;width:80%;margin:8px 0;text-transform:uppercase}
+</style>
+</head>
+<body>
+<header><h1>🏃 UCOK RUN</h1><p>Skor 250 = Pulsa 5000! Susah, tapi adil!</p></header>
+<div id="info"><b>Skor: <span id="skor">0</span> / 250</b><b>Nyawa: <span id="nyawa">10</span> ❤️</b><b>Terbaik: <span id="terbaik">0</span></b></div>
+<div id="target">🎯 Target: <b>250</b> buat dapet <b>PULSA 5000</b><br>⚠️ WAJIB VIDEO dari awal main sampe menang, nggak boleh dipotong!<br>⏰ Klaim cuma jam 19.00 - 20.00, di luar jam itu besok aja ya!</div>
+<div id="game">
+<div id="pesan">Pencet MULAI!<br>Pencet layar = lompat!<br>Jangan kena kotak Oren!</div>
+<div class="awan">☁️</div>
+<div id="ucokWrap"><div id="ucok"><svg width="62" height="72" viewBox="0 -12 62 74"><g class="kakiBelakang"><path d="M30 38 L22 46 L18 52" stroke="#1f2937" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M18 52 L24 52" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/></g><g class="tanganBelakang"><path d="M32 22 L22 28 L18 32" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" fill="none"/></g><path d="M28 20 L38 18 L40 38 L28 38 Z" fill="#ea580c" stroke="#111" stroke-width="1.5"/><path d="M28 38 L40 38 L38 44 L30 44 Z" fill="#2563eb"/><circle cx="40" cy="12" r="9" fill="#fbbf24" stroke="#111" stroke-width="1.5"/><path d="M32 10 L30 0 L35 5 L36 -6 L40 4 L42 -10 L44 4 L46 -2 L46 8 L48 10 L32 10 Z" fill="#111"/><path d="M32 10 L48 10 L47 13 L32 13 Z" fill="#dc2626"/><circle cx="43" cy="12" r="1.8" fill="#111"/><path d="M40 16 Q43 18 46 15" stroke="#111" stroke-width="1.5" fill="none" stroke-linecap="round"/><g class="tanganDepan"><path d="M34 22 L44 28 L48 32" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" fill="none"/></g><g class="kakiDepan"><path d="M34 42 L44 48 L50 50" stroke="#1f2937" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M50 50 L56 50" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/></g></svg></div></div>
+<div id="kotak"></div><div id="kotak2"></div><div id="tanah"></div>
+</div>
+<button id="mulaiBtn" onclick="mulai()">MULAI - NYAWA <span id="nyawaBtn">10</span></button>
+<button id="shareBtn" onclick="shareReels()">📤 SHARE REELS FB GW BUAT NYAWA +10</button>
+<div id="klaimNyawaBox"><b>Udah share Reels? Masukin kode nyawa dari gw:</b><br>1. Share Reels FB gw, screenshot bukti share-nya<br>2. Kirim screenshot-nya ke DM FB gw<br>3. Gw kasih kode-nya, masukin di sini, dapet <b>+10 nyawa</b>!<br><input id="inputKodeNyawa" placeholder="Contoh: NYAWA-123"><br><button onclick="klaimNyawa()" style="background:#2563eb;color:#fff;padding:10px 18px;border:none;border-radius:14px;font-weight:bold">KLAIM NYAWA +10</button><br><a href="https://m.me/riz.fathur.2025" target="_blank" style="color:#1877f2;font-weight:bold">💬 KIRIM BUKTI SHARE KE DM FB</a></div>
+<div id="hadiah"><b>🎉 MENANG! Kamu jago banget!</b><br>Kamu dapet <b id="hadiahText">Pulsa 5000</b>!<br>Kode Voucher hari ini: <b id="kodeMenang">UCOK-XXXX</b><br><br><b style="color:#dc2626">⚠️ WAJIB VIDEO, NGGAK BOLEH SCREENSHOT DOANG!</b><br>1. Video dari awal main sampe menang, nggak boleh dipotong!<br>2. Di video harus keliatan skor 0 sampe 250, sama kode voucher di atas!<br>3. Kirim video-nya ke DM FB gw, sama nomor HP kamu di DM aja, jangan di komen!<br>4. Gw cek jam 19.00 - 20.00, kalo beneran, gw kirim pulsa-nya manual!<br><br><a id="klaimBtn" href="#" target="_blank">💬 KIRIM VIDEO & KLAIM KE DM FB</a><br><br><a href="index.html" class="tokoLink">🛍️ Sambil nunggu, liat-liat toko dulu, yuk!</a></div>
+<p class="cara">Cara main: Pencet layar = lompat<br>Di komputer: Spasi = lompat</p>
+<script>
+let KODE_HARI_INI = "UCOK-selamat!-007";
+let LIST_KODE_NYAWA = ["NYAWA-A1","NYAWA-A2","NYAWA-A3","NYAWA-A4","NYAWA-A5","NYAWA-A6","NYAWA-A7","NYAWA-A8","NYAWA-A9","NYAWA-A10"];
+let HADIAH_HARI_INI = "Pulsa 5000🥳";
+let LINK_FB = "https://m.me/riz.fathur.2025";
+let LINK_REELS = "https://www.facebook.com/riz.fathur.2025/reels/";
+let TARGET = 250;
+let ucok=document.getElementById("ucok"),kotak=document.getElementById("kotak"),kotak2=document.getElementById("kotak2"),game=document.getElementById("game"),skorEl=document.getElementById("skor"),nyawaEl=document.getElementById("nyawa"),nyawaBtn=document.getElementById("nyawaBtn"),terbaikEl=document.getElementById("terbaik"),pesan=document.getElementById("pesan"),hadiah=document.getElementById("hadiah");
+let skor=0,terbaik=parseInt(localStorage.getItem("ucokTerbaik")||0),main=false,lagiLompat=false,pos=-200,pos2=-450,cepat=6;
+let hariIni=new Date().toDateString();
+let simpanNyawa=JSON.parse(localStorage.getItem("ucokNyawa")||"{}");
+if(simpanNyawa.hari!=hariIni){simpanNyawa={hari:hariIni,nyawa:10}}
+let nyawa=simpanNyawa.nyawa;
+terbaikEl.textContent=terbaik;nyawaEl.textContent=nyawa;nyawaBtn.textContent=nyawa;
+function simpan(){localStorage.setItem("ucokNyawa",JSON.stringify({hari:hariIni,nyawa:nyawa}))}
+function lompat(){if(!main||lagiLompat)return;lagiLompat=true;ucok.className="lompat";setTimeout(()=>{ucok.className="lari";lagiLompat=false},480);}
+function mulai(){if(nyawa<=0){pesan.textContent="NYAWA HABIS! Share Reels FB gw, kirim bukti-nya, dapet +10 nyawa lagi!";pesan.style.display="block";return}nyawa--;nyawaEl.textContent=nyawa;nyawaBtn.textContent=nyawa;simpan();skor=0;pos=-200;pos2=-450;cepat=6;main=true;hadiah.style.display="none";ucok.className="lari";skorEl.textContent=0;pesan.style.display="none";loop()}
+function loop(){if(!main)return;pos+=cepat;pos2+=cepat;skor++;if(skor%300==0)cepat+=0.8;if(skor%20==0){let s=Math.floor(skor/20);skorEl.textContent=s;if(s>terbaik){terbaik=s;terbaikEl.textContent=s;localStorage.setItem("ucokTerbaik",terbaik)}if(s>=TARGET){main=false;hadiah.style.display="block";pesan.style.display="none";document.getElementById("kodeMenang").textContent=KODE_HARI_INI;document.getElementById("hadiahText").textContent=HADIAH_HARI_INI;document.getElementById("klaimBtn").href=LINK_FB;return}}if(pos>650){pos=-40;kotak.style.height=(30+Math.random()*35)+"px"}if(pos2>650){pos2=-40;kotak2.style.height=(50+Math.random()*30)+"px"}kotak.style.right=pos+"px";kotak2.style.right=pos2+"px";let a=document.getElementById("ucokWrap").getBoundingClientRect();for(let k of [kotak,kotak2]){let b=k.getBoundingClientRect();if(a.left+12<b.right-6&&a.right-12>b.left+6&&a.bottom-15>b.top&&!lagiLompat){main=false;ucok.className="kena";pesan.style.display="block";if(nyawa>0)pesan.innerHTML="KENA! Skor "+Math.floor(skor/20)+" / "+TARGET+"<br>Nyawa tinggal "+nyawa+". Pencet MULAI lagi, coba lagi!";else pesan.innerHTML="KENA! Skor "+Math.floor(skor/20)+" / "+TARGET+"<br>NYAWA HABIS! Share Reels FB gw, kirim bukti-nya, dapet +10 lagi!";return}}setTimeout(loop,20)}
+function shareReels(){window.open(LINK_REELS);pesan.style.display="block";pesan.innerHTML="Udah di-share? Screenshot bukti share Reels-nya, kirim ke DM FB gw, nanti gw kasih kode nyawa-nya!";}
+function klaimNyawa(){
+let isi=document.getElementById("inputKodeNyawa").value.trim().toUpperCase();
+let udahPakai=JSON.parse(localStorage.getItem("ucokKodeNyawaDipakai")||"[]");
+if(udahPakai.includes(isi)){
+pesan.style.display="block";pesan.textContent="Kode ini udah dipake! Share Reels lagi, kirim bukti lagi, minta kode baru ke gw!";
+return;
+}
+if(LIST_KODE_NYAWA.includes(isi)){
+nyawa+=10;nyawaEl.textContent=nyawa;nyawaBtn.textContent=nyawa;simpan();
+udahPakai.push(isi);localStorage.setItem("ucokKodeNyawaDipakai",JSON.stringify(udahPakai));
+pesan.style.display="block";pesan.textContent="Kode bener! Nyawa +10! Sekarang nyawa lu "+nyawa+". Pencet MULAI!";
+}else{
+pesan.style.display="block";pesan.textContent="Kode salah! Lu belum share Reels ya? Share dulu, screenshot, kirim ke DM gw, baru gw kasih kode-nya!";
+}
+}
+game.addEventListener("click",()=>lompat());
+document.onkeydown=e=>{if(e.code=="ArrowUp"||e.code=="Space")lompat()};
+</script>
+</body>
+</html>
