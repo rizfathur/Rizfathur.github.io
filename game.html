@@ -12,14 +12,25 @@ header h1{margin:0;font-size:24px}
 #info{display:flex;justify-content:center;gap:8px;margin:10px;flex-wrap:wrap}
 #info b{background:#fff;padding:8px 12px;border-radius:12px;font-size:14px}
 #target{background:#fef3c7;padding:10px;margin:0 10px;border-radius:12px;font-size:13px;line-height:1.5}
-#game{width:95%;max-width:600px;height:280px;margin:10px auto;border:2px solid #111;border-radius:16px;position:relative;overflow:hidden;background:linear-gradient(#7dd3fc 60%,#86efac 60%);touch-action:none}
+#game{width:95%;max-width:600px;height:280px;margin:10px auto;border:2px solid #111;border-radius:16px;position:relative;overflow:hidden;background:linear-gradient(#7dd3fc 0%,#bae6fd 45%,#fef9c3 55%,#fde68a 60%,#38bdf8 60%,#0284c7 100%);touch-action:none}
+.matahari{position:absolute;top:12px;right:20px;width:52px;height:52px;background:#fde047;border-radius:50%;box-shadow:0 0 20px #fde047,0 0 40px #facc15;z-index:1}
+.matahari::after{content:"☀️";position:absolute;top:8px;left:10px;font-size:28px}
+.awan{position:absolute;background:#fff;border-radius:20px;opacity:.95;z-index:1;animation:awanJalan linear infinite}
+.awan::after{content:"";position:absolute;background:#fff;width:22px;height:22px;border-radius:50%;top:-10px;left:10px}
+.awan1{width:70px;height:22px;top:20px;left:10px;animation-duration:18s}
+.awan2{width:50px;height:18px;top:45px;left:200px;animation-duration:25s}
+.awan3{width:60px;height:20px;top:15px;left:350px;animation-duration:32s}
+@keyframes awanJalan{from{transform:translateX(-90px)}to{transform:translateX(620px)}}
+.pasir{position:absolute;bottom:35px;width:100%;height:28px;background:#fde68a;z-index:2}
+.pohon{position:absolute;bottom:55px;left:12px;font-size:38px;z-index:2}
+.burung{position:absolute;top:35px;left:120px;font-size:16px;z-index:1;animation:awanJalan 14s linear infinite}
 #pesan{position:absolute;top:28%;width:100%;font-weight:bold;font-size:18px;z-index:5;background:rgba(255,255,255,.88);padding:12px;box-sizing:border-box;line-height:1.5}
 #tanah{position:absolute;bottom:0;width:100%;height:35px;background:#4d7c0f}
 #kotak,#kotak2{position:absolute;bottom:35px;width:28px;background:#ea580c;border:2px solid #111;border-radius:6px 6px 0 0;right:-200px}
 #kotak{height:45px}
 #kotak2{height:65px;background:#dc2626}
-#ucokWrap{position:absolute;bottom:35px;left:50px;z-index:4;width:62px;height:78px}
-#ucok{width:62px;height:78px;object-fit:contain}
+#ucokWrap{position:absolute;bottom:35px;left:50px;z-index:4;width:95px;height:115px}
+#ucok{width:95px;height:115px;object-fit:contain}
 #ucokWrap.lari{animation:lari .3s infinite}
 @keyframes lari{0%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}100%{transform:translateY(0) rotate(-2deg)}}
 #ucokWrap.lompat{animation:lompatAnim .48s ease-out}
@@ -41,6 +52,13 @@ button{padding:12px 20px;border:none;border-radius:20px;margin:6px;font-size:15p
 <div id="info"><b>Skor: <span id="skor">0</span> / 250</b><b>Nyawa: <span id="nyawa">10</span> ❤️</b><b>Terbaik: <span id="terbaik">0</span></b></div>
 <div id="target">🎯 Target: <b>250</b> buat dapet <b>PULSA 5000</b><br>⚠️ WAJIB VIDEO dari awal main sampe menang, nggak boleh dipotong!<br>⏰ Klaim cuma jam 19.00 - 20.00, di luar jam itu besok aja ya!</div>
 <div id="game">
+<div class="matahari"></div>
+<div class="awan awan1"></div>
+<div class="awan awan2"></div>
+<div class="awan awan3"></div>
+<div class="burung">🕊️ 🕊️</div>
+<div class="pohon">🌴</div>
+<div class="pasir"></div>
 <div id="pesan">Pencet MULAI!<br>Pencet layar = lompat!<br>Jangan kena kotak Oren!</div>
 <div id="ucokWrap"><img id="ucok" src="Meta_AI_ucil_run_cutout_20261216_034739.png" alt="UCIL"></div>
 <div id="kotak"></div><div id="kotak2"></div><div id="tanah"></div>
