@@ -23,34 +23,28 @@ a.dm{display:block;background:#1877f2;color:#fff;text-decoration:none;padding:12
 <div class="kotak">
 <div class="atas"><b>🎮 UCOK RUN</b><button id="soundBtn" onclick="toggleSound()">🔊</button></div>
 <canvas id="game" width="450" height="220"></canvas>
-<div class="info"><span id="skor">SKOR: 0 / 250</span> | <span id="nyawa">❤️ NYAWA: 10</span></div>
-<p style="text-align:center;font-size:13px;margin:0">Pencet layar / tombol MULAI buat lompat. Hindari rintangan!</p>
+<div class="info"><span id="skor">SKOR: 0 / 250</span> | <span id="nyawa">❤️ NYAWA: 10</span><br><span id="speed" style="font-size:13px;color:#555">LEVEL 1 - SANTAI</span></div>
+<p style="text-align:center;font-size:13px;margin:0">Pencet layar buat LOMPAT. Makin lama makin CEPET!</p>
 <button class="mulai" onclick="mulaiGame()">▶️ MULAI MAIN</button>
-
 <div style="margin-top:12px">
 <b>➕ Tambah Nyawa - Share Reels:</b>
 <input id="kodeNyawa" placeholder="Masukkan kode nyawa dari Reels, contoh: NYAWA-A1">
 <button class="mulai" style="background:#ffcc00;color:#111" onclick="tambahNyawa()">➕ PAKAI KODE NYAWA (+10)</button>
 </div>
-
 <div id="menang" class="hadiah">
 <b>🎉 MENANG! Skor 250!</b><br>
-Kode Voucher Kamu: <b id="voucher">UCOK-MENANG-250</b><br>
+Kode Voucher Kamu: <b>UCOK-MENANG-250</b><br>
 Screenshot + Rekam video dari awal main sampe menang.<br>Kirim ke DM FB + kode ini.
 <a class="dm" href="https://www.facebook.com/riz.fathur.2025" target="_blank">📩 KLAIM VIA DM FB</a>
 </div>
-
 <div id="kalah" class="hadiah" style="background:#ffe0e0;border-color:red">
 <b>😭 NYAWA HABIS!</b><br>Coba lagi, bro. Share Reels buat +10 nyawa.
 </div>
-
 </div>
 <script>
 let c=document.getElementById('game');
 let x=c.getContext('2d');
-let jalan=false, skor=0, nyawa=10, yUcok=150, lompat=0, rintangan=[], timerGame=null;
-
-// MUSIK - otomatis nyala pas MULAI, bisa dimatiin pake tombol pojok
+let jalan=false, skor=0, nyawa=10, yUcok=145, lompat=0, rintangan=[], frame=0, kecepatan=4;
 let soundNyala=true, musikTimer=null, nadaKe=0;
 let lagu=[262,0,330,0,392,0,523,0,392,0,330,0,262,0,330,0,392,0,523,523,0,392,0,330,0,262,262,0,0];
 function bunyi(nada){
@@ -59,43 +53,62 @@ function bunyi(nada){
   if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();window._ac=ac;}
   if(ac.state==='suspended') ac.resume();
   let o=ac.createOscillator(), g=ac.createGain();
-  o.type='square'; o.frequency.value=nada; g.gain.value=0.06;
-  o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+0.15);
+  o.type='square'; o.frequency.value=nada; g.gain.value=0.05;
+  o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+0.13);
 }
 function mulaiMusik(){
   if(musikTimer) return;
-  musikTimer=setInterval(function(){ bunyi(lagu[nadaKe]); nadaKe=(nadaKe+1)%lagu.length; },140);
+  musikTimer=setInterval(function(){ bunyi(lagu[nadaKe]); nadaKe=(nadaKe+1)%lagu.length; },130);
 }
-function toggleSound(){
-  soundNyala=!soundNyala;
-  document.getElementById('soundBtn').innerText=soundNyala?'🔊':'🔇';
+function toggleSound(){ soundNyala=!soundNyala; document.getElementById('soundBtn').innerText=soundNyala?'🔊':'🔇'; }
+function gambarUcok(){
+  let kaki = Math.floor(frame/4)%2==0 ? 0 : 6;
+  let yy = yUcok-105;
+  x.fillStyle='#ffcc80'; x.fillRect(62,105+yy,22,28);
+  x.fillStyle='#ffcc80'; x.fillRect(60,78+yy,26,28);
+  x.fillStyle='#111'; x.fillRect(76,86+yy,4,4);
+  x.fillStyle='#111'; x.fillRect(70,98+yy,10,2);
+  x.fillStyle='#e91e63';
+  x.fillRect(64,68+yy,4,12); x.fillRect(70,64+yy,4,16); x.fillRect(76,68+yy,4,12);
+  x.fillStyle='#e91e63'; x.fillRect(62,105+yy,22,18);
+  x.fillStyle='#ffcc80';
+  if(kaki==0){ x.fillRect(54,108+yy,8,14); x.fillRect(82,108+yy,8,14); }
+  else{ x.fillRect(54,112+yy,8,14); x.fillRect(82,104+yy,8,14); }
+  x.fillStyle='#111';
+  if(kaki==0){ x.fillRect(62,123+yy,8,18); x.fillRect(76,123+yy,8,12); }
+  else{ x.fillRect(62,123+yy,8,12); x.fillRect(76,123+yy,8,18); }
+  x.fillStyle='#fff'; x.fillRect(60,138+yy+kaki,12,5); x.fillRect(74,132+yy+(6-kaki),12,5);
 }
-
 function gambar(){
   x.clearRect(0,0,450,220);
+  x.fillStyle='#b3e5fc'; x.fillRect(0,0,450,220);
   x.fillStyle='#8bc34a'; x.fillRect(0,180,450,40);
-  // Ucok - yang punk, yang mohawk
-  x.fillStyle='#ffcc80'; x.fillRect(60,yUcok,30,40);
-  x.fillStyle='#111'; x.fillRect(68,yUcok-12,14,12);
-  x.fillStyle='#e91e63'; x.fillRect(60,yUcok+8,30,10);
-  x.fillStyle='#111'; x.fillRect(62,yUcok+30,8,10); x.fillRect(78,yUcok+30,8,10);
-  // rintangan
-  x.fillStyle='#d32f2f';
-  for(let r of rintangan){ x.fillRect(r.x,150,20,30); }
+  x.fillStyle='#fff'; x.fillRect(0,180,450,3);
+  gambarUcok();
+  for(let r of rintangan){
+    if(r.tipe==0){ x.fillStyle='#5d4037'; x.fillRect(r.x,150,22,30); x.fillStyle='#795548'; x.fillRect(r.x+3,145,16,8); }
+    else{ x.fillStyle='#ff9800'; x.fillRect(r.x,130,16,50); x.fillStyle='#111'; x.fillRect(r.x+4,122,8,8); x.fillStyle='#fff'; x.fillRect(r.x+3,140,10,20); }
+  }
 }
-
 function loop(){
   if(!jalan) return;
-  if(lompat>0){ yUcok-=4; lompat--; }
-  else if(yUcok<150){ yUcok+=4; }
-  for(let r of rintangan){ r.x-=4; }
-  if(rintangan.length==0 || rintangan[rintangan.length-1].x<300){
-    rintangan.push({x:450});
+  frame++;
+  kecepatan = 4 + Math.floor(skor/50)*1.5;
+  if(skor>=150) kecepatan=8;
+  if(skor>=200) kecepatan=9.5;
+  let lvl = skor<50?'LEVEL 1 - SANTAI':skor<100?'LEVEL 2 - AGAK CEPET':skor<150?'LEVEL 3 - CEPET!':skor<200?'LEVEL 4 - GILA!':'LEVEL 5 - NGERI!';
+  document.getElementById('speed').innerText=lvl;
+  if(lompat>0){ yUcok-=5; lompat--; }
+  else if(yUcok<145){ yUcok+=5; }
+  for(let r of rintangan){ r.x-=kecepatan; }
+  let jarakMin = skor<100 ? 320 : skor<200 ? 240 : 190;
+  if(rintangan.length==0 || rintangan[rintangan.length-1].x < 450-jarakMin){
+    rintangan.push({x:450, tipe:Math.random()<0.5?0:1});
+    if(skor>80 && Math.random()<0.35){ rintangan.push({x:490, tipe:0}); }
   }
-  if(rintangan[0] && rintangan[0].x<-20){ rintangan.shift(); skor+=10; }
-  // nabrak?
+  if(rintangan[0] && rintangan[0].x<-30){ rintangan.shift(); skor+=10; }
   for(let r of rintangan){
-    if(r.x>55 && r.x<90 && yUcok>120){
+    if(r.x>55 && r.x<88 && yUcok>115){
       rintangan=[]; nyawa--;
       document.getElementById('nyawa').innerText='❤️ NYAWA: '+nyawa;
       if(nyawa<=0){ jalan=false; document.getElementById('kalah').style.display='block'; return; }
@@ -104,34 +117,9 @@ function loop(){
   }
   document.getElementById('skor').innerText='SKOR: '+skor+' / 250';
   gambar();
-  if(skor>=250){
-    jalan=false;
-    document.getElementById('menang').style.display='block';
-    return;
-  }
-  timerGame=setTimeout(loop,30);
+  if(skor>=250){ jalan=false; document.getElementById('menang').style.display='block'; return; }
+  setTimeout(loop,28);
 }
-
 function mulaiGame(){
   mulaiMusik();
-  if(jalan) { lompat=18; return; }
-  skor=0; nyawa=10; rintangan=[]; yUcok=150;
-  document.getElementById('nyawa').innerText='❤️ NYAWA: 10';
-  document.getElementById('skor').innerText='SKOR: 0 / 250';
-  document.getElementById('menang').style.display='none';
-  document.getElementById('kalah').style.display='none';
-  jalan=true; lompat=18; loop();
-}
-
-function tambahNyawa(){
-  let k=document.getElementById('kodeNyawa').value.trim().toUpperCase();
-  let list=["NYAWA-A1","NYAWA-A2","NYAWA-A3","NYAWA-A4","NYAWA-A5","NYAWA-A6","NYAWA-A7","NYAWA-A8","NYAWA-A9","NYAWA-A10"];
-  if(list.includes(k)){ nyawa+=10; document.getElementById('nyawa').innerText='❤️ NYAWA: '+nyawa; alert('Mantap! +10 Nyawa! Nyawa sekarang: '+nyawa); }
-  else{ alert('Kode salah, bro. Cek lagi kode dari Reels.'); }
-}
-
-c.addEventListener('click',function(){ if(jalan) lompat=18; });
-gambar();
-</script>
-</body>
-</html>
+  if(jalan){ lom
