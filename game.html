@@ -108,10 +108,6 @@ function mulaiMusik(){
     nadaKe=(nadaKe+1)%lagu.length;
   },200);
 }
-function mulaiMusik(){
-  if(musikTimer) return;
-  musikTimer=setInterval(function(){ bunyi(lagu[nadaKe]); nadaKe=(nadaKe+1)%lagu.length; },200);
-}
 function toggleSound(){ soundNyala=!soundNyala; document.getElementById('soundBtn').innerText=soundNyala?'🔊':'🔇'; }
 function lompat(){if(!main||lagiLompat)return;lagiLompat=true;ucokWrap.className="lompat";setTimeout(function(){ucokWrap.className="lari";lagiLompat=false},480);}
 function mulaiGame(){
