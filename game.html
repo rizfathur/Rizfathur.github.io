@@ -70,7 +70,7 @@ button{padding:12px 20px;border:none;border-radius:20px;margin:6px;font-size:15p
 <p style="font-size:13px;color:#666">Cara main: Pencet layar = lompat<br>Di komputer: Spasi = lompat</p>
 <script>
 var KODE_HARI_INI="UCOK-MENANG-250";
-var LIST_KODE_NYAWA=["NYAWA-A11","NYAWA-A21","NYAWA-A31","NYAWA-A41","NYAWA-A51","NYAWA-A61","NYAWA-A71","NYAWA-A81","NYAWA-A91","NYAWA-A110"];
+var LIST_KODE_NYAWA=["NYAWA-b11","NYAWA-b21","NYAWA-b31","NYAWA-b41","NYAWA-b51","NYAWA-b61","NYAWA-b71","NYAWA-b81","NYAWA-b91","NYAWA-A110"];
 var LINK_FB="https://m.me/riz.fathur.2025";
 var LINK_REELS="https://www.facebook.com/riz.fathur.2025/reels/";
 var TARGET=250;
@@ -85,24 +85,39 @@ function simpan(){localStorage.setItem("ucokNyawa",JSON.stringify({hari:hariIni,
 var soundNyala=true, musikTimer=null, nadaKe=0;
 var lagu=[523,523,523,587,659,659,659,587,523,523,587,659,784,0,784,659,587,659,523,0,0];
 function bunyi(nada){
+  var soundNyala=true, musikTimer=null, nadaKe=0;
+var lagu=[523,523,523,587,659,659,659,587,523,523,587,659,784,0,784,659,587,659,523,0,0];
+// bas-nya Ampar Pisang - yang dung-dung di bawah
+var bas=[131,0,131,0,175,0,175,0,131,0,131,0,196,0,196,0,175,0,175,0,131,0,0];
+function bunyi(nada, tipe, vol, lama){
   if(!soundNyala||nada==0) return;
   var ac=window._ac;
   if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();window._ac=ac;}
   if(ac.state==='suspended') ac.resume();
   var o=ac.createOscillator(), g=ac.createGain();
-  o.type='sine'; o.frequency.value=nada; g.gain.value=0.02;
-  o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+0.13);
+  o.type=tipe; o.frequency.value=nada; g.gain.value=vol;
+  o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+lama);
 }
 function mulaiMusik(){
   if(musikTimer) return;
-  musikTimer=setInterval(function(){ bunyi(lagu[nadaKe]); nadaKe=(nadaKe+1)%lagu.length; },200);
+  musikTimer=setInterval(function(){
+    // 1. Melodi - yang ting, yang Ampar Pisang
+    bunyi(lagu[nadaKe], 'sine', 0.04, 0.18);
+    // 2. Bas - yang dung, yang di bawah, yang bikin goyang
+    bunyi(bas[nadaKe], 'triangle', 0.05, 0.22);
+    // 3. Drum - yang tak, tiap 2 ketukan, yang bikin semangat
+    if(nadaKe%2==0) bunyi(180, 'sine', 0.03, 0.08);
+    if(nadaKe%4==0) bunyi(1200, 'sine', 0.015, 0.05);
+    nadaKe=(nadaKe+1)%lagu.length;
+  },200);
 }
+
 function toggleSound(){ soundNyala=!soundNyala; document.getElementById('soundBtn').innerText=soundNyala?'🔊':'🔇'; }
 function lompat(){if(!main||lagiLompat)return;lagiLompat=true;ucokWrap.className="lompat";setTimeout(function(){ucokWrap.className="lari";lagiLompat=false},480);}
 function mulaiGame(){
   mulaiMusik();
-  if(main){ lompat(); return; }
-  if(nyawa<=0){pesan.textContent="NYAWA HABIS! Share Reels FB gw, kirim bukti-nya, dapet +10 nyawa lagi!";pesan.style.display="block";return}
+if(main){ lompat(); return; }
+if(nyawa<=0){pesan.textContent="NYAWA HABIS! Share Reels FB gw, kirim bukti-nya, dapet +10 nyawa lagi!";pesan.style.display="block";return}
   nyawa--;nyawaEl.textContent=nyawa;nyawaBtn.textContent=nyawa;simpan();skor=0;pos=-200;pos2=-450;cepat=6;main=true;hadiah.style.display="none";ucokWrap.className="lari";skorEl.textContent=0;pesan.style.display="none";loop();
 }
 function loop(){
@@ -113,8 +128,8 @@ function loop(){
   if(skor>2000) cepat=11;
   if(skor%20==0){
     var s=Math.floor(skor/20);skorEl.textContent=s;
-    if(s>terbaik){terbaik=s;terbaikEl.textContent=s;localStorage.setItem("ucokTerbaik",terbaik)}
-    if(s>=TARGET){main=false;hadiah.style.display="block";pesan.style.display="none";document.getElementById("kodeMenang").textContent=KODE_HARI_INI;return}
+  if(s>terbaik){terbaik=s;terbaikEl.textContent=s;localStorage.setItem("ucokTerbaik",terbaik)}
+  if(s>=TARGET){main=false;hadiah.style.display="block";pesan.style.display="none";document.getElementById("kodeMenang").textContent=KODE_HARI_INI;return}
   }
   if(pos>650){pos=-40;kotak.style.height=(30+Math.random()*35)+"px"}
   if(pos2>650){pos2=-40;kotak2.style.height=(50+Math.random()*30)+"px"}
