@@ -83,19 +83,19 @@ var nyawa=simpanNyawa.nyawa;
 terbaikEl.textContent=terbaik;nyawaEl.textContent=nyawa;nyawaBtn.textContent=nyawa;
 function simpan(){localStorage.setItem("ucokNyawa",JSON.stringify({hari:hariIni,nyawa:nyawa}))}
 var soundNyala=true, musikTimer=null, nadaKe=0;
-var lagu=[262,0,330,0,392,0,523,0,392,0,330,0,262,0,330,0,392,0,523,523,0,392,0,330,0,262,262,0,0];
+var lagu=[523,523,523,587,659,659,659,587,523,523,587,659,784,0,784,659,587,659,523,0,0];
 function bunyi(nada){
   if(!soundNyala||nada==0) return;
   var ac=window._ac;
   if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();window._ac=ac;}
   if(ac.state==='suspended') ac.resume();
   var o=ac.createOscillator(), g=ac.createGain();
-  o.type='square'; o.frequency.value=nada; g.gain.value=0.05;
+  o.type='sine'; o.frequency.value=nada; g.gain.value=0.02;
   o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+0.13);
 }
 function mulaiMusik(){
   if(musikTimer) return;
-  musikTimer=setInterval(function(){ bunyi(lagu[nadaKe]); nadaKe=(nadaKe+1)%lagu.length; },130);
+  musikTimer=setInterval(function(){ bunyi(lagu[nadaKe]); nadaKe=(nadaKe+1)%lagu.length; },200);
 }
 function toggleSound(){ soundNyala=!soundNyala; document.getElementById('soundBtn').innerText=soundNyala?'🔊':'🔇'; }
 function lompat(){if(!main||lagiLompat)return;lagiLompat=true;ucokWrap.className="lompat";setTimeout(function(){ucokWrap.className="lari";lagiLompat=false},480);}
@@ -139,7 +139,8 @@ function klaimNyawa(){
   if(LIST_KODE_NYAWA.indexOf(isi)>=0){nyawa+=10;nyawaEl.textContent=nyawa;nyawaBtn.textContent=nyawa;simpan();udahPakai.push(isi);localStorage.setItem("ucokKodeNyawaDipakai",JSON.stringify(udahPakai));pesan.style.display="block";pesan.textContent="Kode bener! Nyawa +10! Sekarang nyawa lu "+nyawa+". Pencet MULAI!";}
   else{pesan.style.display="block";pesan.textContent="Kode salah! Lu belum share Reels ya? Share dulu, screenshot, kirim ke DM gw, baru gw kasih kode-nya!";}
 }
-game.addEventListener("click",function(){lompat()});
+game.addEventListener("touchstart",function(e){e.preventDefault();lompat();});
+game.addEventListener("mousedown",function(){lompat();});
 document.onkeydown=function(e){if(e.code=="ArrowUp"||e.code=="Space")lompat()};
 </script>
 </body>
