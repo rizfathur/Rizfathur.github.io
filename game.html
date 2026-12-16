@@ -66,11 +66,21 @@ button{padding:12px 20px;border:none;border-radius:20px;margin:6px;font-size:15p
 <button id="mulaiBtn" onclick="mulaiGame()">MULAI - NYAWA <span id="nyawaBtn">10</span></button>
 <button id="shareBtn" onclick="shareReels()">📤 SHARE REELS FB GW BUAT NYAWA +10</button>
 <div id="klaimNyawaBox"><b>Udah share Reels? Masukin kode nyawa dari gw:</b><br>1. Share Reels FB gw, screenshot bukti share-nya<br>2. Kirim screenshot-nya ke DM FB gw<br>3. Gw kasih kode-nya, masukin di sini, dapet <b>+10 nyawa</b>!<br><input id="inputKodeNyawa" placeholder="Contoh: NYAWA-A1"><br><button onclick="klaimNyawa()" style="background:#2563eb;color:#fff;padding:10px 18px;border:none;border-radius:14px;font-weight:bold">KLAIM NYAWA +10</button><br><a href="https://m.me/riz.fathur.2025" target="_blank" style="color:#1877f2;font-weight:bold">💬 KIRIM BUKTI SHARE KE DM FB</a></div>
+<div id="roletBox" style="display:none;background:#fef3c7;border:2px solid #f59e0b;border-radius:14px;padding:14px;margin:10px;text-align:center">
 <div id="hadiah"><b>🎉 MENANG! Kamu jago banget!</b><br>Kamu dapet <b>Pulsa 5000</b>!<br>Kode Voucher hari ini: <b id="kodeMenang">UCOK-MENANG-250</b><br><br><b style="color:#dc2626">⚠️ WAJIB VIDEO, NGGAK BOLEH SCREENSHOT DOANG!</b><br>1. Video dari awal main sampe menang, nggak boleh dipotong!<br>2. Di video harus keliatan skor 0 sampe 250, sama kode voucher di atas!<br>3. Kirim video-nya ke DM FB gw, sama nomor HP kamu di DM aja, jangan di komen!<br>4. Gw cek jam 19.00 - 20.00, kalo beneran, gw kirim pulsa-nya manual!<br><br><a id="klaimBtn" href="https://m.me/riz.fathur.2025" target="_blank">💬 KIRIM VIDEO & KLAIM KE DM FB</a><br><br><a href="index.html" class="tokoLink">🛍️ Sambil nunggu, liat-liat toko dulu, yuk!</a></div>
+<div id="roletBox" style="display:none;background:#fef3c7;border:2px solid #f59e0b;border-radius:14px;padding:14px;margin:10px;text-align:center">
+<b>🎡 ROLET HADIAH KEBOKA!</b><br>
+<span id="roletInfo">Skor 100 - Putar rolet kecil!</span><br><br>
+<div id="roletHasil" style="font-size:28px;font-weight:bold;min-height:40px">🎡</div>
+<div id="roletKata" style="font-size:13px;margin:6px 0;color:#555"></div>
+<button onclick="putarRolet()" id="putarBtn" style="background:#dc2626;color:#fff;padding:12px 20px;border:none;border-radius:20px;font-weight:bold">🎡 PUTAR ROLET!</button>
+<br><span style="font-size:12px">Video dari awal main sampe nabrak, kirim ke DM FB + kode voucher!</span>
+<div id="roletKode" style="display:none;margin-top:8px">Kode Voucher: <b id="kodeRolet"></b><br><a href="https://m.me/riz.fathur.2025" target="_blank" style="background:#1877f2;color:#fff;padding:10px 16px;border-radius:12px;display:inline-block;text-decoration:none;margin-top:6px">📩 KLAIM VIA DM FB</a></div>
+</div>
 <p style="font-size:13px;color:#666">Cara main: Pencet layar = lompat<br>Di komputer: Spasi = lompat</p>
 <script>
 var KODE_HARI_INI="UCOK-MENANG-250";
-var LIST_KODE_NYAWA=["NYAWA-A11","NYAWA-A21","NYAWA-A31","NYAWA-A41","NYAWA-A51","NYAWA-A61","NYAWA-A71","NYAWA-A81","NYAWA-A91","NYAWA-A110"];
+var LIST_KODE_NYAWA=["NYAWA-A12","NYAWA-A22","NYAWA-A32","NYAWA-A42","NYAWA-A52","NYAWA-A62","NYAWA-A72","NYAWA-A82","NYAWA-A92","NYAWA-A112"];
 var LINK_FB="https://m.me/riz.fathur.2025";
 var LINK_REELS="https://www.facebook.com/riz.fathur.2025/reels/";
 var TARGET=250;
@@ -110,13 +120,68 @@ function mulaiMusik(){
 }
 function toggleSound(){ soundNyala=!soundNyala; document.getElementById('soundBtn').innerText=soundNyala?'🔊':'🔇'; }
 function lompat(){if(!main||lagiLompat)return;lagiLompat=true;ucokWrap.className="lompat";setTimeout(function(){ucokWrap.className="lari";lagiLompat=false},480);}
-function mulaiGame(){
+var milestoneSudah=[];
+var roletAntrian=[];
+var roletLagiJalan=false;
+// 100 = rolet kecil, banyak zonk, cuma 2 yang isi
+var ROLET_100=["ZONK! 😭 Coba lagi bro, dikit lagi!","ZONK! Yah, belum rejeki!","ZONK! Ucil-nya kecapean, coba lagi!","ZONK! Aduh, kurang beruntung!","🎉 SELAMAT! Pulsa 1K!","🎉 WIH! Pulsa 2K! Beruntung banget!"];
+// 250 = rolet bagus, zonk cuma 1
+var ROLET_250=["🎉 SELAMAT! Pulsa 1K!","🎉 MANTAP! Pulsa 2K!","🔥 GILA! Pulsa 5K! Jago banget!","ZONK! Yah, padahal udah 250!"];
+// 500 = rolet lebih bagus
+var ROLET_500=["🎉 SELAMAT! Pulsa 2K!","🔥 MANTAP! Pulsa 5K!","💎 GILA! Pulsa 7K! Sultan!","ZONK! Aduh, sayang banget!"];
+// 1000 = rolet sultan
+var ROLET_1000=["🔥 MANTAP! Pulsa 5K!","💎 GILA! Pulsa 7K!","👑 SULTAN! Pulsa 10K!","ZONK! Yah, padahal udah 1000!"];
+var KATA_MANIS=["Ucil bilang: Kamu hebat bro!","Ucil bilang: Dikit lagi, semangat!","Ucil bilang: Jangan nyerah, coba lagi!","Ucil bilang: Wih, jago banget lu!"];
+function cekMilestone(s){
+  if(s>=100 && milestoneSudah.indexOf(100)<0){milestoneSudah.push(100);roletAntrian.push(100);pesan.style.display="block";pesan.innerHTML="🎉 SKOR 100! Rolet kecil kebuka! Lanjut ke 250 bro!";}
+  if(s>=250 && milestoneSudah.indexOf(250)<0){milestoneSudah.push(250);roletAntrian.push(250);pesan.style.display="block";pesan.innerHTML="🔥 SKOR 250! Rolet bagus kebuka! Lanjut ke 500!";}
+  if(s>=500 && milestoneSudah.indexOf(500)<0){milestoneSudah.push(500);roletAntrian.push(500);pesan.style.display="block";pesan.innerHTML="💎 SKOR 500! Rolet sultan kebuka! Lanjut ke 1000!";}
+  if(s>=1000 && milestoneSudah.indexOf(1000)<0){milestoneSudah.push(1000);roletAntrian.push(1000);pesan.style.display="block";pesan.innerHTML="👑 SKOR 1000! Rolet sultan kebuka! Gila lu jago!";}
+}
+function putarRolet(){
+  if(roletLagiJalan) return;
+  if(roletAntrian.length==0){document.getElementById('roletInfo').innerText="Udah abis rolet-nya! Main lagi bro!";return;}
+  roletLagiJalan=true;
+  var level=roletAntrian[0];
+  var daftar = level==100?ROLET_100 : level==250?ROLET_250 : level==500?ROLET_500 : ROLET_1000;
+  document.getElementById('roletInfo').innerText="Rolet Skor "+level+" - Lagi muter...";
+  var putar=0;
+  var timer=setInterval(function(){
+    var acak=daftar[Math.floor(Math.random()*daftar.length)];
+    document.getElementById('roletHasil').innerText=acak;
+    document.getElementById('roletKata').innerText=KATA_MANIS[Math.floor(Math.random()*KATA_MANIS.length)];
+    putar++;
+    if(putar>18){
+      clearInterval(timer);
+      var hasil=daftar[Math.floor(Math.random()*daftar.length)];
+      document.getElementById('roletHasil').innerText=hasil;
+      // kalo dapet pulsa, kasih kode voucher, kalo zonk, nggak ada kode
+      if(hasil.indexOf("Pulsa")>=0){
+        var kode="ROLET-"+level+"-"+Math.floor(Math.random()*9000+1000);
+        document.getElementById('kodeRolet').innerText=kode;
+        document.getElementById('roletKode').style.display="block";
+        document.getElementById('roletInfo').innerText="MENANG Rolet "+level+"! Screenshot + video, kirim ke DM!";
+      } else {
+        document.getElementById('roletInfo').innerText="Zonk! Coba lagi bro, main lagi, buka rolet lagi!";
+        document.getElementById('roletKode').style.display="none";
+      }
+      roletAntrian.shift();
+      roletLagiJalan=false;
+      if(roletAntrian.length>0){
+        document.getElementById('putarBtn').innerText="🎡 PUTAR LAGI - Rolet "+roletAntrian[0];
+      } else {
+        document.getElementById('putarBtn').innerText="🎡 UDAH ABIS - MAIN LAGI!";
+      }
+    }
+  },90);
+  }
+  function mulaiGame(){
   mulaiMusik();
   if(main){ lompat(); return; }
   if(nyawa<=0){pesan.textContent="NYAWA HABIS! Share Reels FB gw, kirim bukti-nya, dapet +10 nyawa lagi!";pesan.style.display="block";return}
   nyawa--;nyawaEl.textContent=nyawa;nyawaBtn.textContent=nyawa;simpan();skor=0;pos=-200;pos2=-450;cepat=6;main=true;hadiah.style.display="none";ucokWrap.className="lari";skorEl.textContent=0;pesan.style.display="none";loop();
 }
-function loop(){
+function loop(){ 
   if(!main)return;
   pos+=cepat;pos2+=cepat;skor++;
   // SUSAH KAYAK YANG AWAL - makin cepet tiap 300 tick, makin rapet
@@ -124,6 +189,7 @@ function loop(){
   if(skor>2000) cepat=11;
   if(skor%20==0){
     var s=Math.floor(skor/20);skorEl.textContent=s;
+    cekMilestone(s);
     if(s>terbaik){terbaik=s;terbaikEl.textContent=s;localStorage.setItem("ucokTerbaik",terbaik)}
     if(s>=TARGET){main=false;hadiah.style.display="block";pesan.style.display="none";document.getElementById("kodeMenang").textContent=KODE_HARI_INI;return}
   }
@@ -137,6 +203,7 @@ function loop(){
       main=false;ucokWrap.className="kena";pesan.style.display="block";
       if(nyawa>0)pesan.innerHTML="KENA! Skor "+Math.floor(skor/20)+" / "+TARGET+"<br>Nyawa tinggal "+nyawa+". Pencet MULAI lagi, coba lagi!";
       else pesan.innerHTML="KENA! Skor "+Math.floor(skor/20)+" / "+TARGET+"<br>NYAWA HABIS! Share Reels FB gw, kirim bukti-nya, dapet +10 lagi!";
+     if(roletAntrian.length>0){document.getElementById('roletBox').style.display="block";document.getElementById('roletInfo').innerText="Kamu buka "+roletAntrian.length+" rolet! Putar sekarang!";document.getElementById('putarBtn').innerText="🎡 PUTAR ROLET "+roletAntrian[0];}
       return;
     }
   }
