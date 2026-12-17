@@ -60,6 +60,11 @@ button{padding:12px 20px;border:none;border-radius:20px;margin:6px;font-size:15p
 #klaimNyawaBox input{padding:10px;border-radius:10px;border:1px solid #999;width:80%;margin:8px 0;text-transform:uppercase;text-align:center}
 #klaimNyawaBtn{background:#2563eb;color:#fff}
 #klaimNyawaBox a{color:#1877f2;font-weight:bold}
+#game{position:relative}
+.kotak-atas{background:#fff;padding:8px 16px;border-radius:999px;font-weight:bold;font-size:18px}
+#hudSkor,#hudNyawa{position:absolute;top:10px;z-index:20;background:rgba(0,0,0,.55);color:#fff;padding:6px 12px;border-radius:999px;font-weight:bold;pointer-events:none}
+#hudSkor{left:10px}
+#hudNyawa{right:10px}
 </style>
 </head>
 <body>
@@ -69,10 +74,9 @@ button{padding:12px 20px;border:none;border-radius:20px;margin:6px;font-size:15p
 
 <!-- INFO SKOR / LEADERBOARD / CREDIT / NYAWA -->
 <div id="info">
-<b>Skor: <span id="skor">0</span></b>
-<b>🏆 Leaderboard: <span id="terbaik">0</span></b>
-<b>🪙 Credit: <span id="credit">0</span></b>
-<b>Nyawa: <span id="nyawa">10</span> ❤️</b>
+<div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0">
+  <div class="kotak-atas">🪙 Credit: <span id="credit">0</span></div>
+  <div class="kotak-atas">🏆 Leaderboard: <span id="leaderboard">0</span></div>
 </div>
 
 <div id="target">🎯 Kumpulin <b>Credit</b> buat beli Skin & Suasana!<br>
@@ -100,6 +104,8 @@ button{padding:12px 20px;border:none;border-radius:20px;margin:6px;font-size:15p
 
 <!-- ARENA GAME -->
 <div id="game">
+<div id="hudSkor">Skor: <span id="skor">0</span></div>
+<div id="hudNyawa">Nyawa: <span id="nyawa">0</span> ❤️</div>
 <div class="matahari" id="matahari">☀️</div>
 <div class="awan awan1"></div><div class="awan awan2"></div>
 <div id="dekorLayer"></div>
