@@ -66,7 +66,7 @@ button{padding:12px 20px;border:none;border-radius:20px;margin:6px;font-size:15p
 #hudSkor{left:10px}
 #hudNyawa{right:10px}
 #target b{background:transparent;padding:0;border-radius:0;box-shadow:none}
-b{background:transparent;padding:0;border-radius:0;box-shadow:none}
+b{background:transparent !important;padding:0 !important;border-radius:0 !important;box-shadow:none !important}
 #pesan{background:transparent;box-shadow:none;text-shadow:0 1px 0 #fff,0 -1px 0 #fff,1px 0 0 #fff,-1px 0 0 #fff}
 </style>
 </head>
@@ -294,7 +294,7 @@ function putarRolet(){
 
 // VOUCHER NYAWA
 // GANTI KODE INI SEBELUM PUBLISH, YANG TAU CUMA LU
-var LIST_KODE_NYAWA=["NYAWA-A13","NYAWA-A23","NYAWA-A33","NYAWA-A43","NYAWA-A53"];
+var LIST_KODE_NYAWA=["NYAWA-R13","NYAWA-R23","NYAWA-R33","NYAWA-R43","NYAWA-R53"];
 function klaimNyawa(){
  var isi=document.getElementById("inputKodeNyawa").value.trim().toUpperCase();
  var udahPakai=JSON.parse(localStorage.getItem("kodeNyawaDipakai")||"[]");
