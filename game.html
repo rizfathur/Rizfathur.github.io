@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UCOK RUN - TOKO RIZ</title>
+<title>UCIL RUN - TOKO RIZ</title>
 <style>
+/* TAMPILAN DASAR */
 body{margin:0;font-family:Arial;background:#fdf3e7;text-align:center;padding-bottom:30px}
 header{background:linear-gradient(135deg,#c026d3,#e0218a);color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center}
 header h1{margin:0;font-size:24px}
@@ -12,214 +13,355 @@ header h1{margin:0;font-size:24px}
 #info{display:flex;justify-content:center;gap:8px;margin:10px;flex-wrap:wrap}
 #info b{background:#fff;padding:8px 12px;border-radius:12px;font-size:14px}
 #target{background:#fef3c7;padding:10px;margin:0 10px;border-radius:12px;font-size:13px;line-height:1.5}
-#game{width:95%;max-width:600px;height:280px;margin:10px auto;border:2px solid #111;border-radius:16px;position:relative;overflow:hidden;background:linear-gradient(#7dd3fc 0%,#bae6fd 45%,#fef9c3 55%,#fde68a 60%,#38bdf8 60%,#0284c7 100%);touch-action:none}
-.matahari{position:absolute;top:12px;right:20px;width:52px;height:52px;background:#fde047;border-radius:50%;box-shadow:0 0 20px #fde047,0 0 40px #facc15;z-index:1}
-.matahari::after{content:"☀️";position:absolute;top:8px;left:10px;font-size:28px}
+
+/* TOKO: 1 TOMBOL + PANEL SEMBUNYI */
+#bukaTokoBtn{background:#e0218a;color:#fff;font-size:16px;padding:13px 22px;box-shadow:0 3px 0 #111}
+#toko{background:#fff;padding:12px;margin:10px;border-radius:14px;line-height:1.6;border:2px solid #111}
+#toko button{padding:9px 12px;margin:4px;font-size:13px}
+#tutupBtn{background:#111;color:#fff;float:right;padding:8px 14px}
+#infoToko{font-weight:bold;color:green;margin-top:8px}
+
+/* ARENA GAME */
+#game{width:95%;max-width:600px;height:280px;margin:10px auto;border:2px solid #111;border-radius:16px;position:relative;overflow:hidden;background:linear-gradient(#7dd3fc,#bae6fd 50%,#bbf7d0);touch-action:none}
+.matahari{position:absolute;top:12px;right:20px;font-size:42px;z-index:1}
 .awan{position:absolute;background:#fff;border-radius:20px;opacity:.95;z-index:1;animation:awanJalan linear infinite}
-.awan::after{content:"";position:absolute;background:#fff;width:22px;height:22px;border-radius:50%;top:-10px;left:10px}
-.awan1{width:70px;height:22px;top:20px;left:0px;animation-duration:14s}
-.awan2{width:50px;height:18px;top:45px;left:0px;animation-duration:19s}
-.awan3{width:60px;height:20px;top:15px;left:0px;animation-duration:24s}
+.awan1{width:70px;height:22px;top:20px;animation-duration:14s}
+.awan2{width:50px;height:18px;top:45px;animation-duration:19s}
 @keyframes awanJalan{from{transform:translateX(620px)}to{transform:translateX(-90px)}}
-.pasir{position:absolute;bottom:35px;width:100%;height:28px;background:#fde68a;z-index:2}
-.pohon{position:absolute;bottom:55px;left:12px;font-size:38px;z-index:2}
-.burung{position:absolute;top:35px;left:120px;font-size:16px;z-index:1;animation:awanJalan 14s linear infinite}
-#pesan{position:absolute;top:28%;width:100%;font-weight:bold;font-size:18px;z-index:5;background:rgba(255,255,255,.88);padding:12px;box-sizing:border-box;line-height:1.5}
-#tanah{position:absolute;bottom:0;width:100%;height:35px;background:#4d7c0f}
-#kotak,#kotak2{position:absolute;bottom:35px;width:28px;background:#ea580c;border:2px solid #111;border-radius:6px 6px 0 0;right:-200px}
-#kotak{height:45px}
-#kotak2{height:65px;background:#dc2626}
-#ucokWrap{position:absolute;bottom:35px;left:50px;z-index:4;width:95px;height:115px}
+#pesan{position:absolute;top:28%;width:100%;font-weight:bold;font-size:18px;z-index:5;background:rgba(255,255,255,.9);padding:12px;box-sizing:border-box;line-height:1.5}
+#tanah{position:absolute;bottom:0;width:100%;height:35px;background:#4d7c0f;z-index:2}
+
+/* DEKOR JALAN: z-index 1 paling belakang */
+#dekorLayer{position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;overflow:hidden;pointer-events:none}
+.dekorItem{position:absolute;bottom:32px;right:-60px;font-size:34px;line-height:1}
+
+/* TEMBOK: z-index 3 di depan dekor, di belakang Ucil */
+#kotak,#kotak2{position:absolute;bottom:35px;width:28px;background:#ea580c;border:2px solid #111;border-radius:6px 6px 0 0;right:-200px;z-index:3}
+#kotak{height:45px}#kotak2{height:65px;background:#dc2626}
+
+/* KARAKTER: bottom 2px biar nempel tanah */
+#ucokWrap{position:absolute;bottom:2px;left:50px;z-index:4;width:95px;height:115px}
 #ucok{width:95px;height:115px;object-fit:contain}
 #ucokWrap.lari{animation:lari .3s infinite}
 @keyframes lari{0%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}100%{transform:translateY(0) rotate(-2deg)}}
 #ucokWrap.lompat{animation:lompatAnim .48s ease-out}
-@keyframes lompatAnim{0%{transform:translateY(0) rotate(0deg)}30%{transform:translateY(-95px) rotate(180deg)}60%{transform:translateY(-70px) rotate(300deg)}100%{transform:translateY(0) rotate(360deg)}}
-#ucokWrap.kena{animation:kenaAnim .4s ease-out}
-@keyframes kenaAnim{0%{transform:translateX(0)}50%{transform:translateX(-10px) rotate(-10deg)}100%{transform:translateX(0)}}
-button{padding:12px 20px;border:none;border-radius:20px;margin:6px;font-size:15px;cursor:pointer;font-weight:bold}
+@keyframes lompatAnim{0%{transform:translateY(0)}50%{transform:translateY(-95px) rotate(180deg)}100%{transform:translateY(0) rotate(360deg)}}
+
+button{padding:12px 20px;border:none;border-radius:20px;margin:6px;font-size:15px;cursor:pointer;font-weight:bold;background:#e5e7eb}
 #mulaiBtn{background:#111;color:#fff}
 #shareBtn{background:#2563eb;color:#fff}
-#hadiah{display:none;background:#dcfce7;padding:16px;border-radius:14px;margin:10px;line-height:1.6;font-size:14px}
-#klaimBtn{display:inline-block;margin-top:8px;background:#1877f2;color:#fff;padding:12px 20px;border-radius:14px;text-decoration:none;font-weight:bold}
-.tokoLink{color:#e0218a;font-weight:bold}
+#roletBox{display:none;background:#fef3c7;border:2px solid #f59e0b;border-radius:14px;padding:14px;margin:10px}
+#roletHasil{font-size:30px;font-weight:bold;min-height:42px;margin:10px}
+#putarBtn{background:#dc2626;color:#fff}
+.kecil{font-size:13px;color:#666}
+
+/* KOTAK VOUCHER NYAWA */
 #klaimNyawaBox{background:#dbeafe;padding:12px;border-radius:12px;margin:10px;line-height:1.5;font-size:14px}
-#klaimNyawaBox input{padding:10px;border-radius:10px;border:1px solid #999;width:80%;margin:8px 0;text-transform:uppercase}
+#klaimNyawaBox input{padding:10px;border-radius:10px;border:1px solid #999;width:80%;margin:8px 0;text-transform:uppercase;text-align:center}
+#klaimNyawaBtn{background:#2563eb;color:#fff}
+#klaimNyawaBox a{color:#1877f2;font-weight:bold}
 </style>
 </head>
 <body>
+
+<!-- JUDUL + SUARA -->
 <header><h1>🏃 UCIL RUN</h1><button id="soundBtn" onclick="toggleSound()">🔊</button></header>
-<div id="info"><b>Skor: <span id="skor">0</span> / 250</b><b>Nyawa: <span id="nyawa">10</span> ❤️</b><b>Terbaik: <span id="terbaik">0</span></b></div>
-<div id="target">🎯 Target: <b>250</b> buat dapet <b>PULSA 5000</b><br>⚠️ WAJIB VIDEO dari awal main sampe menang, nggak boleh dipotong!<br>⏰ Klaim cuma jam 19.00 - 20.00, di luar jam itu besok aja ya!</div>
+
+<!-- INFO SKOR / LEADERBOARD / CREDIT / NYAWA -->
+<div id="info">
+<b>Skor: <span id="skor">0</span></b>
+<b>🏆 Leaderboard: <span id="terbaik">0</span></b>
+<b>🪙 Credit: <span id="credit">0</span></b>
+<b>Nyawa: <span id="nyawa">10</span> ❤️</b>
+</div>
+
+<div id="target">🎯 Kumpulin <b>Credit</b> buat beli Skin & Suasana!<br>
+🎡 Rolet kebuka di skor <b>100, 250, 500, 750, 1000</b> - masing-masing 1x sehari</div>
+
+<!-- TOMBOL TOKO 1 AJA -->
+<button id="bukaTokoBtn" onclick="bukaToko()">🛒 TUKAR CREDIT (<span id="creditBtn">0</span> 🪙)</button>
+
+<!-- PANEL TOKO SEMBUNYI -->
+<!-- TAMBAH SKIN/SUASANA BARU: copy 1 baris button di sini -->
+<div id="toko" style="display:none">
+<button onclick="tutupToko()" id="tutupBtn">✖ TUTUP</button>
+<div style="clear:both"></div>
+<b>👕 SKIN</b><br>
+<button onclick="pakaiSkin('ucil')">Ucil ✅ Gratis</button>
+<button id="btnUcok" onclick="beliSkin('ucok',50)">🔒 Ucok 50 🪙</button>
+<button id="btnTeni" onclick="beliSkin('teni',80)">🔒 Teni 80 🪙</button>
+<br><br><b>🌅 SUASANA</b><br>
+<button onclick="pakaiSuasana('sawah')">🌾 Sawah Gratis</button>
+<button id="btnSore" onclick="beliSuasana('sore',40)">🔒 Kampung Sore 40 🪙</button>
+<button id="btnMalam" onclick="beliSuasana('malam',70)">🔒 Kampung Malam 70 🪙</button>
+<button id="btnPasar" onclick="beliSuasana('pasar',150)">🔒 Pasar Malam 150 🪙</button>
+<div id="infoToko"></div>
+</div>
+
+<!-- ARENA GAME -->
 <div id="game">
-<div class="matahari"></div>
-<div class="awan awan1"></div>
-<div class="awan awan2"></div>
-<div class="awan awan3"></div>
-<div class="burung">🕊️ 🕊️</div>
-<div class="pohon">🌴</div>
-<div class="pasir"></div>
-<div id="pesan">Pencet MULAI!<br>Pencet layar = lompat!<br>Jangan kena kotak Oren!</div>
+<div class="matahari" id="matahari">☀️</div>
+<div class="awan awan1"></div><div class="awan awan2"></div>
+<div id="dekorLayer"></div>
+<div id="pesan">Pencet MULAI!<br>Pencet layar = lompat!</div>
 <div id="ucokWrap"><img id="ucok" src="Meta_AI_ucil_run_cutout_20261216_034739.png" alt="UCIL"></div>
 <div id="kotak"></div><div id="kotak2"></div><div id="tanah"></div>
 </div>
-<button id="mulaiBtn" onclick="mulaiGame()">MULAI - NYAWA <span id="nyawaBtn">10</span></button>
-<button id="shareBtn" onclick="shareReels()">📤 SHARE REELS FB GW BUAT NYAWA +10</button>
-<div id="klaimNyawaBox"><b>Udah share Reels? Masukin kode nyawa dari gw:</b><br>1. Share Reels FB gw, screenshot bukti share-nya<br>2. Kirim screenshot-nya ke DM FB gw<br>3. Gw kasih kode-nya, masukin di sini, dapet <b>+10 nyawa</b>!<br><input id="inputKodeNyawa" placeholder="Contoh: NYAWA-A1"><br><button onclick="klaimNyawa()" style="background:#2563eb;color:#fff;padding:10px 18px;border:none;border-radius:14px;font-weight:bold">KLAIM NYAWA +10</button><br><a href="https://m.me/riz.fathur.2025" target="_blank" style="color:#1877f2;font-weight:bold">💬 KIRIM BUKTI SHARE KE DM FB</a></div>
-<div id="roletBox" style="display:none;background:#fef3c7;border:2px solid #f59e0b;border-radius:14px;padding:14px;margin:10px;text-align:center">
-<div id="hadiah"><b>🎉 MENANG! Kamu jago banget!</b><br>Kamu dapet <b>Pulsa 5000</b>!<br>Kode Voucher hari ini: <b id="kodeMenang">UCOK-MENANG-250</b><br><br><b style="color:#dc2626">⚠️ WAJIB VIDEO, NGGAK BOLEH SCREENSHOT DOANG!</b><br>1. Video dari awal main sampe menang, nggak boleh dipotong!<br>2. Di video harus keliatan skor 0 sampe 250, sama kode voucher di atas!<br>3. Kirim video-nya ke DM FB gw, sama nomor HP kamu di DM aja, jangan di komen!<br>4. Gw cek jam 19.00 - 20.00, kalo beneran, gw kirim pulsa-nya manual!<br><br><a id="klaimBtn" href="https://m.me/riz.fathur.2025" target="_blank">💬 KIRIM VIDEO & KLAIM KE DM FB</a><br><br><a href="index.html" class="tokoLink">🛍️ Sambil nunggu, liat-liat toko dulu, yuk!</a></div>
-<div id="roletBox" style="display:none;background:#fef3c7;border:2px solid #f59e0b;border-radius:14px;padding:14px;margin:10px;text-align:center">
-<b>🎡 ROLET HADIAH KEBOKA!</b><br>
-<span id="roletInfo">Skor 100 - Putar rolet kecil!</span><br><br>
-<div id="roletHasil" style="font-size:28px;font-weight:bold;min-height:40px">🎡</div>
-<div id="roletKata" style="font-size:13px;margin:6px 0;color:#555"></div>
-<button onclick="putarRolet()" id="putarBtn" style="background:#dc2626;color:#fff;padding:12px 20px;border:none;border-radius:20px;font-weight:bold">🎡 PUTAR ROLET!</button>
-<br><span style="font-size:12px">Video dari awal main sampe nabrak, kirim ke DM FB + kode voucher!</span>
-<div id="roletKode" style="display:none;margin-top:8px">Kode Voucher: <b id="kodeRolet"></b><br><a href="https://m.me/riz.fathur.2025" target="_blank" style="background:#1877f2;color:#fff;padding:10px 16px;border-radius:12px;display:inline-block;text-decoration:none;margin-top:6px">📩 KLAIM VIA DM FB</a></div>
+
+<button id="mulaiBtn" onclick="mulaiGame()">MULAI</button>
+<button id="shareBtn" onclick="window.open('https://www.facebook.com/riz.fathur.2025/reels/')">📤 SHARE REELS FB GW</button>
+
+<!-- VOUCHER NYAWA DARI SHARE REELS -->
+<div id="klaimNyawaBox">
+<b>❤️ Udah share Reels? Masukin kode nyawa dari gw:</b><br>
+1. Pencet tombol SHARE REELS di atas, bagikan Reels FB gw<br>
+2. Screenshot bukti share-nya, kirim ke DM FB gw<br>
+3. Gw kasih kode-nya, masukin di sini, dapet <b>+10 nyawa</b>!<br>
+<input id="inputKodeNyawa" placeholder="Contoh: NYAWA-B12"><br>
+<button onclick="klaimNyawa()" id="klaimNyawaBtn">KLAIM NYAWA +10</button><br>
+<a href="https://m.me/riz.fathur.2025" target="_blank">💬 KIRIM BUKTI SHARE KE DM FB</a>
 </div>
-<p style="font-size:13px;color:#666">Cara main: Pencet layar = lompat<br>Di komputer: Spasi = lompat</p>
+
+<!-- ROLET CREDIT -->
+<div id="roletBox">
+<b>🎡 ROLET CREDIT KEBOKA!</b><br>
+<span id="roletInfo"></span>
+<div id="roletHasil">🎡</div>
+<button onclick="putarRolet()" id="putarBtn">🎡 PUTAR ROLET!</button>
+</div>
+
+<p class="kecil">Pencet layar / Spasi = lompat<br><a href="index.html">🛍️ Balik ke TOKO RIZ</a></p>
+
 <script>
-var KODE_HARI_INI="UCOK-MENANG-250";
-var LIST_KODE_NYAWA=["NYAWA-A12","NYAWA-A22","NYAWA-A32","NYAWA-A42","NYAWA-A52","NYAWA-A62","NYAWA-A72","NYAWA-A82","NYAWA-A92","NYAWA-A112"];
-var LINK_FB="https://m.me/riz.fathur.2025";
-var LINK_REELS="https://www.facebook.com/riz.fathur.2025/reels/";
-var TARGET=250;
-var ucokWrap=document.getElementById("ucokWrap"),kotak=document.getElementById("kotak"),kotak2=document.getElementById("kotak2"),game=document.getElementById("game"),skorEl=document.getElementById("skor"),nyawaEl=document.getElementById("nyawa"),nyawaBtn=document.getElementById("nyawaBtn"),terbaikEl=document.getElementById("terbaik"),pesan=document.getElementById("pesan"),hadiah=document.getElementById("hadiah");
-var skor=0,terbaik=parseInt(localStorage.getItem("ucokTerbaik")||0),main=false,lagiLompat=false,pos=-200,pos2=-450,cepat=6;
+// AMBIL ELEMEN HTML
+var game=document.getElementById("game"),ucokWrap=document.getElementById("ucokWrap"),ucok=document.getElementById("ucok"),kotak=document.getElementById("kotak"),kotak2=document.getElementById("kotak2"),pesan=document.getElementById("pesan");
+
+// DATA GAME, KESIMPEN DI HP
+var skor=0,main=false,lagiLompat=false,pos=-200,pos2=-450,cepat=6;
 var hariIni=new Date().toDateString();
+var terbaik=parseInt(localStorage.getItem("ucokTerbaik")||0);
+var credit=parseInt(localStorage.getItem("credit")||0);
+var skinPunya=JSON.parse(localStorage.getItem("skinPunya")||'["ucil"]');
+var suasanaPunya=JSON.parse(localStorage.getItem("suasanaPunya")||'["sawah"]');
 var simpanNyawa=JSON.parse(localStorage.getItem("ucokNyawa")||"{}");
-if(simpanNyawa.hari!=hariIni){simpanNyawa={hari:hariIni,nyawa:10}}
+if(simpanNyawa.hari!=hariIni)simpanNyawa={hari:hariIni,nyawa:10};
 var nyawa=simpanNyawa.nyawa;
-terbaikEl.textContent=terbaik;nyawaEl.textContent=nyawa;nyawaBtn.textContent=nyawa;
-function simpan(){localStorage.setItem("ucokNyawa",JSON.stringify({hari:hariIni,nyawa:nyawa}))}
-var soundNyala=true, musikTimer=null, nadaKe=0;
+
+function simpanSemua(){
+ localStorage.setItem("credit",credit);
+ localStorage.setItem("ucokTerbaik",terbaik);
+ localStorage.setItem("skinPunya",JSON.stringify(skinPunya));
+ localStorage.setItem("suasanaPunya",JSON.stringify(suasanaPunya));
+ localStorage.setItem("ucokNyawa",JSON.stringify({hari:hariIni,nyawa:nyawa}));
+ updateToko();
+}
+// UPDATE INFO + TOMBOL TOKO
+// TAMBAH SKIN/SUASANA BARU: tambah baris if di sini
+function updateToko(){
+ document.getElementById("credit").textContent=credit;
+ document.getElementById("creditBtn").textContent=credit;
+ document.getElementById("terbaik").textContent=terbaik;
+ document.getElementById("nyawa").textContent=nyawa;
+ if(skinPunya.includes("ucok"))document.getElementById("btnUcok").textContent="Ucok ✅ Pakai";
+ if(skinPunya.includes("teni"))document.getElementById("btnTeni").textContent="Teni ✅ Pakai";
+ if(suasanaPunya.includes("sore"))document.getElementById("btnSore").textContent="🌅 Kampung Sore ✅";
+ if(suasanaPunya.includes("malam"))document.getElementById("btnMalam").textContent="🌙 Kampung Malam ✅";
+ if(suasanaPunya.includes("pasar"))document.getElementById("btnPasar").textContent="🎡 Pasar Malam ✅";
+}
+function bukaToko(){document.getElementById("toko").style.display="block";document.getElementById("bukaTokoBtn").style.display="none";}
+function tutupToko(){document.getElementById("toko").style.display="none";document.getElementById("bukaTokoBtn").style.display="inline-block";}
+
+// BELI + PAKAI SKIN
+function beliSkin(nama,harga){
+ if(skinPunya.includes(nama)){pakaiSkin(nama);return;}
+ if(credit<harga){alert("Credit kurang! Butuh "+harga+", credit lu "+credit);return;}
+ credit-=harga;skinPunya.push(nama);simpanSemua();pakaiSkin(nama);
+}
+function pakaiSkin(nama){
+ ucok.style.filter=nama=="ucok"?"hue-rotate(90deg) saturate(1.5)":nama=="teni"?"hue-rotate(300deg) saturate(1.8)":"none";
+ document.getElementById("infoToko").textContent="Skin dipakai: "+nama.toUpperCase();
+}
+
+// DEKOR JALAN GANTI-GANTI
+// TAMBAH JENIS BARU: tambahin emoji di daftarDekor
+var daftarDekor=["🌴","🌾","🏠","🌳","🌻","🌽","🐓"];
+var dekorJalan=[],hitungDekor=0;
+function lahirDekor(){
+ var el=document.createElement("div");
+ el.className="dekorItem";
+ el.textContent=daftarDekor[Math.floor(Math.random()*daftarDekor.length)];
+ document.getElementById("dekorLayer").appendChild(el);
+ dekorJalan.push({el:el,pos:-60});
+}
+function gerakDekor(){
+ hitungDekor++;
+ if(hitungDekor>55){hitungDekor=0;lahirDekor();}
+ for(var i=dekorJalan.length-1;i>=0;i--){
+  dekorJalan[i].pos+=cepat*0.6;
+  dekorJalan[i].el.style.right=dekorJalan[i].pos+"px";
+  if(dekorJalan[i].pos>680){dekorJalan[i].el.remove();dekorJalan.splice(i,1);}
+ }
+}
+
+// BELI + PAKAI SUASANA
+// TAMBAH SUASANA BARU: copy baris if, ganti warna + daftarDekor
+function beliSuasana(nama,harga){
+ if(suasanaPunya.includes(nama)){pakaiSuasana(nama);return;}
+ if(credit<harga){alert("Credit kurang! Butuh "+harga+", credit lu "+credit);return;}
+ credit-=harga;suasanaPunya.push(nama);simpanSemua();pakaiSuasana(nama);
+}
+function pakaiSuasana(nama){
+ var matahari=document.getElementById("matahari"),tanah=document.getElementById("tanah");
+ if(nama=="sawah"){game.style.background="linear-gradient(#7dd3fc,#bae6fd 50%,#bbf7d0)";matahari.textContent="☀️";tanah.style.background="#4d7c0f";daftarDekor=["🌴","🌾","🏠","🌳","🌻","🌽","🐓"];}
+ if(nama=="sore"){game.style.background="linear-gradient(#f97316,#facc15 55%,#fef3c7)";matahari.textContent="🌅";tanah.style.background="#65a30d";daftarDekor=["🏠","🌴","🐓","🌳","🐄","🌾"];}
+ if(nama=="malam"){game.style.background="linear-gradient(#0f172a,#1e3a5f 60%,#334155)";matahari.textContent="🌙";tanah.style.background="#14532d";daftarDekor=["🏠","🌴","✨","🌳","🦉"];}
+ if(nama=="pasar"){game.style.background="linear-gradient(#41295a,#7c3aed 55%,#db2777)";matahari.textContent="🎆";tanah.style.background="#581c87";daftarDekor=["🎡","🎪","🏮","🍡","🎠"];}
+ document.getElementById("infoToko").textContent="Suasana: "+nama.toUpperCase();
+}
+
+// MUSIK AMPAr PISANG
+var soundNyala=true,musikTimer=null,nadaKe=0;
 var lagu=[523,523,523,587,659,659,659,587,523,523,587,659,784,0,784,659,587,659,523,0,0];
-// bas-nya Ampar Pisang - yang dung-dung di bawah
 var bas=[131,0,131,0,175,0,175,0,131,0,131,0,196,0,196,0,175,0,175,0,131,0,0];
-function bunyi(nada, tipe, vol, lama){
-  if(!soundNyala||nada==0) return;
-  var ac=window._ac;
-  if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();window._ac=ac;}
-  if(ac.state==='suspended') ac.resume();
-  var o=ac.createOscillator(), g=ac.createGain();
-  o.type=tipe; o.frequency.value=nada; g.gain.value=vol;
-  o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+lama);
+function bunyi(nada,tipe,vol,lama){
+ if(!soundNyala||nada==0)return;
+ var ac=window._ac;if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();window._ac=ac;}
+ if(ac.state=="suspended")ac.resume();
+ var o=ac.createOscillator(),g=ac.createGain();o.type=tipe;o.frequency.value=nada;g.gain.value=vol;
+ o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+lama);
 }
 function mulaiMusik(){
-  if(musikTimer) return;
-  musikTimer=setInterval(function(){
-    // 1. Melodi - yang ting, yang Ampar Pisang
-    bunyi(lagu[nadaKe], 'sine', 0.04, 0.18);
-    // 2. Bas - yang dung, yang di bawah, yang bikin goyang
-    bunyi(bas[nadaKe], 'triangle', 0.05, 0.22);
-    // 3. Drum - yang tak, tiap 2 ketukan, yang bikin semangat
-    if(nadaKe%2==0) bunyi(180, 'sine', 0.03, 0.08);
-    if(nadaKe%4==0) bunyi(1200, 'sine', 0.015, 0.05);
-    nadaKe=(nadaKe+1)%lagu.length;
-  },200);
+ if(musikTimer)return;
+ musikTimer=setInterval(function(){
+  bunyi(lagu[nadaKe],"sine",0.04,0.18);
+  bunyi(bas[nadaKe],"triangle",0.05,0.22);
+  if(nadaKe%2==0)bunyi(180,"sine",0.03,0.08);
+  nadaKe=(nadaKe+1)%lagu.length;
+ },200);
 }
-function toggleSound(){ soundNyala=!soundNyala; document.getElementById('soundBtn').innerText=soundNyala?'🔊':'🔇'; }
-function lompat(){if(!main||lagiLompat)return;lagiLompat=true;ucokWrap.className="lompat";setTimeout(function(){ucokWrap.className="lari";lagiLompat=false},480);}
-var milestoneSudah=[];
-var roletAntrian=[];
-var roletLagiJalan=false;
-// 100 = rolet kecil, banyak zonk, cuma 2 yang isi
-var ROLET_100=["ZONK! 😭 Coba lagi bro, dikit lagi!","ZONK! Yah, belum rejeki!","ZONK! Ucil-nya kecapean, coba lagi!","ZONK! Aduh, kurang beruntung!","🎉 SELAMAT! Pulsa 1K!","🎉 WIH! Pulsa 2K! Beruntung banget!"];
-// 250 = rolet bagus, zonk cuma 1
-var ROLET_250=["🎉 SELAMAT! Pulsa 1K!","🎉 MANTAP! Pulsa 2K!","🔥 GILA! Pulsa 5K! Jago banget!","ZONK! Yah, padahal udah 250!"];
-// 500 = rolet lebih bagus
-var ROLET_500=["🎉 SELAMAT! Pulsa 2K!","🔥 MANTAP! Pulsa 5K!","💎 GILA! Pulsa 7K! Sultan!","ZONK! Aduh, sayang banget!"];
-// 1000 = rolet sultan
-var ROLET_1000=["🔥 MANTAP! Pulsa 5K!","💎 GILA! Pulsa 7K!","👑 SULTAN! Pulsa 10K!","ZONK! Yah, padahal udah 1000!"];
-var KATA_MANIS=["Ucil bilang: Kamu hebat bro!","Ucil bilang: Dikit lagi, semangat!","Ucil bilang: Jangan nyerah, coba lagi!","Ucil bilang: Wih, jago banget lu!"];
+function toggleSound(){soundNyala=!soundNyala;document.getElementById("soundBtn").textContent=soundNyala?"🔊":"🔇";}
+
+// ROLET CREDIT 1x SEHARI PER MILESTONE
+var ROLET={100:[0,5,10,15],250:[5,10,15,25],500:[10,15,25,40],750:[15,25,40,60],1000:[20,30,50,100]};
+var roletAntrian=[],roletJalan=false,milestoneRun=[];
 function cekMilestone(s){
-  if(s>=100 && milestoneSudah.indexOf(100)<0){milestoneSudah.push(100);roletAntrian.push(100);pesan.style.display="block";pesan.innerHTML="🎉 SKOR 100! Rolet kecil kebuka! Lanjut ke 250 bro!";}
-  if(s>=250 && milestoneSudah.indexOf(250)<0){milestoneSudah.push(250);roletAntrian.push(250);pesan.style.display="block";pesan.innerHTML="🔥 SKOR 250! Rolet bagus kebuka! Lanjut ke 500!";}
-  if(s>=500 && milestoneSudah.indexOf(500)<0){milestoneSudah.push(500);roletAntrian.push(500);pesan.style.display="block";pesan.innerHTML="💎 SKOR 500! Rolet sultan kebuka! Lanjut ke 1000!";}
-  if(s>=1000 && milestoneSudah.indexOf(1000)<0){milestoneSudah.push(1000);roletAntrian.push(1000);pesan.style.display="block";pesan.innerHTML="👑 SKOR 1000! Rolet sultan kebuka! Gila lu jago!";}
+ [100,250,500,750,1000].forEach(function(target){
+  if(s>=target&&!milestoneRun.includes(target)){
+   milestoneRun.push(target);
+   if(localStorage.getItem("rolet_"+target)!=hariIni){
+    localStorage.setItem("rolet_"+target,hariIni);
+    roletAntrian.push(target);
+    pesan.style.display="block";
+    pesan.innerHTML="🎡 SKOR "+target+"! Rolet kebuka, putar abis nabrak!";
+    setTimeout(function(){if(main)pesan.style.display="none";},1500);
+   }
+  }
+ });
 }
 function putarRolet(){
-  if(roletLagiJalan) return;
-  if(roletAntrian.length==0){document.getElementById('roletInfo').innerText="Udah abis rolet-nya! Main lagi bro!";return;}
-  roletLagiJalan=true;
-  var level=roletAntrian[0];
-  var daftar = level==100?ROLET_100 : level==250?ROLET_250 : level==500?ROLET_500 : ROLET_1000;
-  document.getElementById('roletInfo').innerText="Rolet Skor "+level+" - Lagi muter...";
-  var putar=0;
-  var timer=setInterval(function(){
-    var acak=daftar[Math.floor(Math.random()*daftar.length)];
-    document.getElementById('roletHasil').innerText=acak;
-    document.getElementById('roletKata').innerText=KATA_MANIS[Math.floor(Math.random()*KATA_MANIS.length)];
-    putar++;
-    if(putar>18){
-      clearInterval(timer);
-      var hasil=daftar[Math.floor(Math.random()*daftar.length)];
-      document.getElementById('roletHasil').innerText=hasil;
-      // kalo dapet pulsa, kasih kode voucher, kalo zonk, nggak ada kode
-      if(hasil.indexOf("Pulsa")>=0){
-        var kode="ROLET-"+level+"-"+Math.floor(Math.random()*9000+1000);
-        document.getElementById('kodeRolet').innerText=kode;
-        document.getElementById('roletKode').style.display="block";
-        document.getElementById('roletInfo').innerText="MENANG Rolet "+level+"! Screenshot + video, kirim ke DM!";
-      } else {
-        document.getElementById('roletInfo').innerText="Zonk! Coba lagi bro, main lagi, buka rolet lagi!";
-        document.getElementById('roletKode').style.display="none";
-      }
-      roletAntrian.shift();
-      roletLagiJalan=false;
-      if(roletAntrian.length>0){
-        document.getElementById('putarBtn').innerText="🎡 PUTAR LAGI - Rolet "+roletAntrian[0];
-      } else {
-        document.getElementById('putarBtn').innerText="🎡 UDAH ABIS - MAIN LAGI!";
-      }
-    }
-  },90);
+ if(roletJalan||roletAntrian.length==0)return;
+ roletJalan=true;
+ var level=roletAntrian[0],daftar=ROLET[level],putar=0;
+ document.getElementById("roletInfo").textContent="Rolet Skor "+level+" lagi muter...";
+ var timer=setInterval(function(){
+  document.getElementById("roletHasil").textContent="🪙 "+daftar[Math.floor(Math.random()*daftar.length)];
+  putar++;
+  if(putar>18){
+   clearInterval(timer);
+   var hasil=daftar[Math.floor(Math.random()*daftar.length)];
+   credit+=hasil;simpanSemua();
+   document.getElementById("roletHasil").textContent=hasil==0?"ZONK 😭":"🎉 +"+hasil+" CREDIT!";
+   roletAntrian.shift();roletJalan=false;
+   if(roletAntrian.length>0){
+    document.getElementById("roletInfo").textContent="Masih ada rolet "+roletAntrian[0]+"!";
+    document.getElementById("putarBtn").textContent="🎡 PUTAR ROLET "+roletAntrian[0];
+   }else{
+    document.getElementById("roletInfo").textContent="Rolet hari ini abis, besok reset lagi!";
+    document.getElementById("putarBtn").textContent="🎡 UDAH ABIS";
+   }
   }
-  function mulaiGame(){
-  mulaiMusik();
-  if(main){ lompat(); return; }
-  if(nyawa<=0){pesan.textContent="NYAWA HABIS! Share Reels FB gw, kirim bukti-nya, dapet +10 nyawa lagi!";pesan.style.display="block";return}
-  nyawa--;nyawaEl.textContent=nyawa;nyawaBtn.textContent=nyawa;simpan();skor=0;pos=-200;pos2=-450;cepat=6;main=true;hadiah.style.display="none";ucokWrap.className="lari";skorEl.textContent=0;pesan.style.display="none";loop();
+ },90);
 }
-function loop(){ 
-  if(!main)return;
-  pos+=cepat;pos2+=cepat;skor++;
-  // SUSAH KAYAK YANG AWAL - makin cepet tiap 300 tick, makin rapet
-  if(skor%300==0) cepat+=0.9;
-  if(skor>2000) cepat=11;
-  if(skor%20==0){
-    var s=Math.floor(skor/20);skorEl.textContent=s;
-    cekMilestone(s);
-    if(s>terbaik){terbaik=s;terbaikEl.textContent=s;localStorage.setItem("ucokTerbaik",terbaik)}
-    if(s>=TARGET){main=false;hadiah.style.display="block";pesan.style.display="none";document.getElementById("kodeMenang").textContent=KODE_HARI_INI;return}
-  }
-  if(pos>650){pos=-40;kotak.style.height=(30+Math.random()*35)+"px"}
-  if(pos2>650){pos2=-40;kotak2.style.height=(50+Math.random()*30)+"px"}
-  kotak.style.right=pos+"px";kotak2.style.right=pos2+"px";
-  var a=ucokWrap.getBoundingClientRect();
-  for(var k of [kotak,kotak2]){
-    var b=k.getBoundingClientRect();
-    if(a.left+12<b.right-6&&a.right-12>b.left+6&&a.bottom-15>b.top&&!lagiLompat){
-      main=false;ucokWrap.className="kena";pesan.style.display="block";
-      if(nyawa>0)pesan.innerHTML="KENA! Skor "+Math.floor(skor/20)+" / "+TARGET+"<br>Nyawa tinggal "+nyawa+". Pencet MULAI lagi, coba lagi!";
-      else pesan.innerHTML="KENA! Skor "+Math.floor(skor/20)+" / "+TARGET+"<br>NYAWA HABIS! Share Reels FB gw, kirim bukti-nya, dapet +10 lagi!";
-     if(roletAntrian.length>0){document.getElementById('roletBox').style.display="block";document.getElementById('roletInfo').innerText="Kamu buka "+roletAntrian.length+" rolet! Putar sekarang!";document.getElementById('putarBtn').innerText="🎡 PUTAR ROLET "+roletAntrian[0];}
-      return;
-    }
-  }
-  setTimeout(loop,20);
-}
-function shareReels(){window.open(LINK_REELS);pesan.style.display="block";pesan.innerHTML="Udah di-share? Screenshot bukti share Reels-nya, kirim ke DM FB gw, nanti gw kasih kode nyawa-nya!";}
+
+// VOUCHER NYAWA
+// GANTI KODE INI SEBELUM PUBLISH, YANG TAU CUMA LU
+var LIST_KODE_NYAWA=["NYAWA-B12","NYAWA-B22","NYAWA-B32","NYAWA-B42","NYAWA-B52"];
 function klaimNyawa(){
-  var isi=document.getElementById("inputKodeNyawa").value.trim().toUpperCase();
-  var udahPakai=JSON.parse(localStorage.getItem("ucokKodeNyawaDipakai")||"[]");
-  if(udahPakai.indexOf(isi)>=0){pesan.style.display="block";pesan.textContent="Kode ini udah dipake! Share Reels lagi, kirim bukti lagi, minta kode baru ke gw!";return;}
-  if(LIST_KODE_NYAWA.indexOf(isi)>=0){nyawa+=10;nyawaEl.textContent=nyawa;nyawaBtn.textContent=nyawa;simpan();udahPakai.push(isi);localStorage.setItem("ucokKodeNyawaDipakai",JSON.stringify(udahPakai));pesan.style.display="block";pesan.textContent="Kode bener! Nyawa +10! Sekarang nyawa lu "+nyawa+". Pencet MULAI!";}
-  else{pesan.style.display="block";pesan.textContent="Kode salah! Lu belum share Reels ya? Share dulu, screenshot, kirim ke DM gw, baru gw kasih kode-nya!";}
+ var isi=document.getElementById("inputKodeNyawa").value.trim().toUpperCase();
+ var udahPakai=JSON.parse(localStorage.getItem("kodeNyawaDipakai")||"[]");
+ pesan.style.display="block";
+ if(udahPakai.indexOf(isi)>=0){pesan.textContent="Kode ini udah dipake! Share Reels lagi, minta kode baru ke gw!";return;}
+ if(LIST_KODE_NYAWA.indexOf(isi)>=0){
+  nyawa+=10;udahPakai.push(isi);
+  localStorage.setItem("kodeNyawaDipakai",JSON.stringify(udahPakai));
+  simpanSemua();
+  document.getElementById("inputKodeNyawa").value="";
+  pesan.textContent="Kode bener! Nyawa +10! Sekarang nyawa lu "+nyawa+". Pencet MULAI!";
+ }else{
+  pesan.textContent="Kode salah! Share Reels dulu, screenshot, kirim ke DM gw, baru gw kasih kode-nya!";
+ }
+}
+
+// GAME UTAMA
+function lompat(){
+ if(!main||lagiLompat)return;
+ lagiLompat=true;ucokWrap.className="lompat";
+ setTimeout(function(){ucokWrap.className="lari";lagiLompat=false;},480);
+}
+function mulaiGame(){
+ mulaiMusik();
+ if(main){lompat();return;}
+ if(nyawa<=0){pesan.style.display="block";pesan.textContent="NYAWA HABIS! Share Reels buat dapet kode +10 nyawa!";return;}
+ nyawa--;simpanSemua();
+ skor=0;pos=-200;pos2=-450;cepat=6;main=true;milestoneRun=[];
+ document.getElementById("skor").textContent=0;
+ document.getElementById("roletBox").style.display="none";
+ tutupToko();
+ ucokWrap.className="lari";pesan.style.display="none";loop();
+}
+// NABRAK: credit = skor dibagi 10
+function gameSelesai(){
+ var s=Math.floor(skor/20),dapet=Math.floor(s/10);
+ credit+=dapet;
+ if(s>terbaik)terbaik=s;
+ simpanSemua();
+ pesan.style.display="block";
+ pesan.innerHTML="KENA! Skor "+s+"<br>🪙 Dapet +"+dapet+" Credit! Nyawa sisa "+nyawa;
+ if(roletAntrian.length>0){
+  document.getElementById("roletBox").style.display="block";
+  document.getElementById("roletInfo").textContent="Lu buka "+roletAntrian.length+" rolet hari ini!";
+  document.getElementById("putarBtn").textContent="🎡 PUTAR ROLET "+roletAntrian[0];
+  document.getElementById("roletHasil").textContent="🎡";
+ }
+}
+function loop(){
+ if(!main)return;
+ pos+=cepat;pos2+=cepat;skor++;
+ gerakDekor();
+ if(skor%300==0)cepat+=0.9;
+ if(cepat>11)cepat=11;
+ if(skor%20==0){
+  var s=Math.floor(skor/20);
+  document.getElementById("skor").textContent=s;
+  cekMilestone(s);
+  if(s>terbaik){terbaik=s;updateToko();}
+ }
+ if(pos>650){pos=-40;kotak.style.height=(30+Math.random()*35)+"px";}
+ if(pos2>650){pos2=-40;kotak2.style.height=(50+Math.random()*30)+"px";}
+ kotak.style.right=pos+"px";kotak2.style.right=pos2+"px";
+ var a=ucokWrap.getBoundingClientRect();
+ for(var k of [kotak,kotak2]){
+  var b=k.getBoundingClientRect();
+  if(a.left+12<b.right-6&&a.right-12>b.left+6&&a.bottom-15>b.top&&!lagiLompat){
+   main=false;ucokWrap.className="";gameSelesai();return;
+  }
+ }
+ setTimeout(loop,20);
 }
 game.addEventListener("touchstart",function(e){e.preventDefault();lompat();});
-game.addEventListener("mousedown",function(){lompat();});
-document.onkeydown=function(e){if(e.code=="ArrowUp"||e.code=="Space")lompat()};
+game.addEventListener("mousedown",lompat);
+document.onkeydown=function(e){if(e.code=="Space"||e.code=="ArrowUp")lompat();};
+updateToko();
 </script>
 </body>
-                                                                                                                                                                                                                                               </html>
+</html>
