@@ -34,14 +34,23 @@ footer{padding:16px;text-align:center;font-size:12px;color:#666}
 </head>
 <body>
 <header>
- <div style="text-align:center;line-height:1">
-  <div style="font-size:64px;font-weight:900;font-style:italic;letter-spacing:-4px;
-  transform:scaleY(.62);
-  background:linear-gradient(90deg,#fff,#ffd6f2);
-  -webkit-background-clip:text;background-clip:text;color:transparent">RF</div>
-  <div style="color:#fff;font-size:13px;letter-spacing:6px;margin-top:-6px">TOKO AFFILIATE</div>
+ <div style="text-align:center">
+<svg width="210" height="110" viewBox="0 0 210 110">
+  <defs>
+    <linearGradient id="rf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ffd6f2"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="105" cy="55" rx="100" ry="50" fill="rgba(0,0,0,.18)" stroke="#fff" stroke-width="2.5"/>
+  <ellipse cx="105" cy="55" rx="92" ry="43" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1"/>
+  <text x="88" y="62" font-size="52" font-weight="900" font-style="italic" fill="url(#rf)" text-anchor="middle" transform="translate(0 8) scale(1 .78)">R</text>
+  <text x="122" y="62" font-size="52" font-weight="900" font-style="italic" fill="#ffe45e" text-anchor="middle" transform="translate(0 8) scale(1 .78)">F</text>
+  <path d="M45 72 Q105 88 165 72" stroke="#ffe45e" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="105" y="94" font-size="11" letter-spacing="4" fill="#fff" text-anchor="middle">TOKO AFFILIATE</text>
+</svg>
 </div>
- <h1>Toko Riz Ala-Ala</h1><p>Rekomendasi Toko Terpercaya-pelanggan nyaman penjual senang🤗</p></header>
+ <h1>Ala-Ala Riz</h1><p>Rekomendasi Toko Terpercaya-pelanggan nyaman penjual senang🤗</p></header>
 <!-- ===== TOMBOL GAME TOKO RIZ ===== -->
 <button onclick="document.getElementById('pilihGameToko').style.display='flex'"
 style="position:fixed;right:16px;bottom:16px;z-index:9999;
