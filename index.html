@@ -35,7 +35,43 @@ footer{padding:16px;text-align:center;font-size:12px;color:#666}
 <body>
 
 <header><h1>Toko Riz Ala-Ala</h1><p>Rekomendasi Toko Terpercaya-pelanggan nyaman penjual senang🤗</p></header>
-<div style="text-align:center;margin:12px 0"><a href="game.html" style="display:inline-block;background:#111;color:#fff;text-decoration:none;font-weight:bold;font-size:16px;padding:10px 22px;border-radius:999px">🎮 GAME</a></div>
+<!-- ===== TOMBOL GAME TOKO RIZ ===== -->
+<button onclick="document.getElementById('pilihGameToko').style.display='flex'"
+style="position:fixed;right:16px;bottom:16px;z-index:9999;
+background:linear-gradient(90deg,#ec4899,#9333ea);color:#fff;border:0;
+padding:16px 22px;border-radius:35px;font-weight:bold;font-size:17px;
+box-shadow:0 8px 25px rgba(236,72,153,.55);cursor:pointer">
+🎮 MAIN GAME
+</button>
+
+<div id="pilihGameToko" style="display:none;position:fixed;inset:0;z-index:10000;
+background:rgba(0,0,0,.7);align-items:center;justify-content:center;padding:16px">
+ <div style="background:#0b1628;border:2px solid #164e7a;border-radius:20px;
+ padding:20px;width:100%;max-width:420px;text-align:center;color:#fff;font-family:Arial">
+  <button onclick="document.getElementById('pilihGameToko').style.display='none'"
+  style="float:right;background:#1e293b;color:#fff;border:0;padding:8px 14px;border-radius:20px">✕</button>
+  <h2 style="color:#38bdf8">🎮 PILIH GAME</h2>
+
+  <div style="background:#111f38;border:2px solid #164e7a;border-radius:16px;padding:16px;margin:12px 0">
+   <div style="font-size:50px">🏃</div>
+   <h3>UCIL RUN</h3>
+   <p style="color:#cbd5e1"><small>Game lari Ucil yang pertama</small></p>
+   <a href="game.html" style="display:inline-block;background:linear-gradient(90deg,#06b6d4,#2563eb);
+   color:#fff;text-decoration:none;padding:13px 34px;border-radius:30px;font-weight:bold">▶ MAIN</a>
+  </div>
+
+  <div style="background:#111f38;border:2px solid #164e7a;border-radius:16px;padding:16px;margin:12px 0">
+   <div style="font-size:50px">⚡</div>
+   <h3>ANIME RUN</h3>
+   <p style="color:#cbd5e1"><small>Kepiting, burung, batu, makin lama makin cepat!</small></p>
+   <a href="game2.html" style="display:inline-block;background:linear-gradient(90deg,#ec4899,#9333ea);
+   color:#fff;text-decoration:none;padding:13px 34px;border-radius:30px;font-weight:bold">▶ MAIN</a>
+  </div>
+
+ </div>
+</div>
+<!-- ===== SELESAI TOMBOL GAME ===== -->
+
 <div class="cari"><input id="cari" placeholder="Cari parfum, baju, celana..." oninput="tampil()"></div>
 
 <div class="bungkus">
